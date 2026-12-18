@@ -1,0 +1,2 @@
+# Copy to api_key.conf with the real key (never commit api_key.conf).
+map $http_authorization $api_key_valid { default 0; "Bearer CHANGE_ME" 1; }

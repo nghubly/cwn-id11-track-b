@@ -1,0 +1,12 @@
+{
+  "name": "shopsnap-e2e",
+  "private": true,
+  "scripts": {
+    "fixtures": "python3 fixtures/make_fixtures.py",
+    "test": "playwright test -c playwright.config.ts"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "@types/node": "^22.0.0"
+  }
+}

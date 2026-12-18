@@ -1,0 +1,91 @@
+# ShopSnap · cd app && cp .env.example .env && docker compose up -d --build → http://127.0.0.1:3430
+# project name is fixed so this stack never collides with another checkout that is also in a folder called app/
+name: shopsnap
+
+services:
+  web:
+    build:
+      context: ./web
+      dockerfile: Dockerfile
+      args:
+        GIT_COMMIT: ${GIT_COMMIT:-unknown}
+    environment:
+      NODE_ENV: production
+      AI_MODE: ${AI_MODE:-mock}
+      ENABLE_TEST_API: ${ENABLE_TEST_API:-1}
+      TEST_KEY: ${TEST_KEY:-hw-test-key}
+      BUG_MODE: ${BUG_MODE:-0}
+      MOCK_DELAY_MS: ${MOCK_DELAY_MS:-200}
+      STUDENT_TAG: ${STUDENT_TAG:-hw-11b-26wzgy}
+      AI_BASE_URL: ${AI_BASE_URL:-http://nginx:8080}
+      AI_API_KEY: ${AI_API_KEY:-mock-key}
+      AI_MODEL: ${AI_MODEL:-trained}
+      DISPATCH_CONCURRENCY: ${DISPATCH_CONCURRENCY:-8}
+      IMAGE_SIZE: ${IMAGE_SIZE:-384}
+      VAST_INSTANCE_ID: ${VAST_INSTANCE_ID:-}
+      UPLOAD_DIR: /data/uploads
+      DATABASE_URL: postgres://shopsnap:shopsnap@db:5432/shopsnap
+    ports:
+      # 3430 per DESIGN 7 · WEB_PORT only exists to run a second copy next to another stack
+      - "${WEB_PORT:-3430}:3000"
+    volumes:
+      - uploads:/data/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+      nginx:
+        condition: service_started
+    restart: unless-stopped
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: shopsnap
+      POSTGRES_USER: shopsnap
+      POSTGRES_PASSWORD: shopsnap
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U shopsnap -d shopsnap"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 5s
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  nginx:
+    image: nginx:alpine
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - >-
+        printf 'map $$http_authorization $$api_key_valid { default 0; "Bearer %s" 1; }\n' "$$AI_API_KEY" > /etc/nginx/api_key.conf;
+        exec nginx -g 'daemon off;'
+    environment:
+      AI_API_KEY: ${AI_API_KEY:-mock-key}
+    depends_on:
+      - mock-ai-0
+      - mock-ai-1
+    volumes:
+      - ./nginx/nginx.mock.conf:/etc/nginx/nginx.conf:ro
+      - ./logs:/var/log/nginx-hw
+    restart: unless-stopped
+
+  mock-ai-0:
+    build:
+      context: ./mock-ai
+      dockerfile: Dockerfile
+    environment:
+      MOCK_DELAY_MS: ${MOCK_DELAY_MS:-200}
+    restart: unless-stopped
+
+  mock-ai-1:
+    build:
+      context: ./mock-ai
+      dockerfile: Dockerfile
+    environment:
+      MOCK_DELAY_MS: ${MOCK_DELAY_MS:-200}
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  uploads:

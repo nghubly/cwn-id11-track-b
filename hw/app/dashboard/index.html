@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="th" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280, height=720, initial-scale=1">
+<title>ShopSnap · Live Training Dashboard</title>
+<!--
+  FR-16 Live Training Dashboard · 1280×720 · 4 ช่อง:
+    1) Vast.ai Instances (vast.jpg ที่ capture.mjs เบลอแล้วอัปโหลดมา)
+    2) nvidia-smi (ต่อ GPU: util · memory · power · temp) + แถวล่าสุดของ train-log.csv
+    3) กราฟ train/val loss และ acc_mean (val_metric ใน val-log.csv) — คนละกราฟ ไม่ใช้แกนคู่
+    4) ความคืบหน้า eval (baseline · trained · validation) + upstream
+  แถบบน: นาฬิกา UTC · nonce · tag · commit (evidence) · phase · อายุ feed
+  ข้อมูลจาก GET api/state ของ feed.py (127.0.0.1 ผ่าน SSH tunnel) ทุก 2 s · ไม่มีไฟล์ภายนอก/CDN
+  หน้านี้ไม่แสดงอีเมล ยอดเงิน หรือ API key; ภาพ Vast.ai ถูกเบลอก่อนอัปโหลด (capture.mjs)
+-->
+<style>
+  :root {
+    color-scheme: dark;
+    --page:        #111110;
+    --surface-1:   #1a1a19;
+    --surface-2:   #232321;
+    --grid:        #2e2e2b;
+    --axis:        #4a4a46;
+    --text-primary:   #f0efec;
+    --text-secondary: #c3c2b7;
+    --text-muted:     #8f8e86;
+    --series-1: #3987e5;   /* blue   · train loss / magnitude bars */
+    --series-2: #d95926;   /* orange · val loss */
+    --series-3: #199e70;   /* aqua   · acc_mean */
+    --seq-track: #2a2a28;
+    --good:     #0ca30c;
+    --warning:  #fab219;
+    --serious:  #ec835a;
+    --critical: #d03b3b;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    --sans: system-ui, -apple-system, "Segoe UI", "Noto Sans Thai", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--page); }
+  body {
+    width: 1280px; height: 720px; overflow: hidden;
+    font: 12px/1.35 var(--sans); color: var(--text-primary);
+    display: grid; grid-template-rows: 44px 1fr; gap: 8px; padding: 0 8px 8px;
+  }
+  header {
+    display: flex; align-items: center; gap: 14px; padding: 0 4px;
+    border-bottom: 1px solid var(--grid); white-space: nowrap; overflow: hidden;
+  }
+  header h1 { font-size: 15px; font-weight: 650; margin: 0 6px 0 0; letter-spacing: .2px; }
+  .kv { display: flex; align-items: baseline; gap: 5px; min-width: 0; }
+  .kv .k { color: var(--text-muted); font-size: 11px; text-transform: uppercase; letter-spacing: .5px; }
+  .kv .v { font-family: var(--mono); font-size: 13px; color: var(--text-primary); overflow: hidden; text-overflow: ellipsis; }
+  #clock { font-size: 18px; font-weight: 600; letter-spacing: .3px; }
+  .spacer { flex: 1; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: 10px;
+    font-size: 11px; font-weight: 600; border: 1px solid var(--axis); color: var(--text-primary);
+  }
+  .badge .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--text-muted); }
+  .badge.good .dot { background: var(--good); }
+  .badge.warning .dot { background: var(--warning); }
+  .badge.critical .dot { background: var(--critical); }
+  .badge.dry { border-color: var(--warning); }
+
+  main { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 8px; min-height: 0; }
+  section {
+    background: var(--surface-1); border: 1px solid var(--grid); border-radius: 8px;
+    padding: 8px 10px; min-height: 0; min-width: 0; display: flex; flex-direction: column; overflow: hidden;
+  }
+  section > h2 {
+    margin: 0 0 6px; font-size: 13px; font-weight: 650; display: flex; align-items: baseline; gap: 8px;
+  }
+  section > h2 .n { color: var(--text-muted); font-family: var(--mono); font-weight: 500; }
+  section > h2 .sub { color: var(--text-secondary); font-weight: 400; font-size: 11px; margin-left: auto; font-family: var(--mono); }
+  .muted { color: var(--text-muted); }
+  .sec { color: var(--text-secondary); }
+  .mono { font-family: var(--mono); }
+  .warn-text { color: var(--warning); }
+  .crit-text { color: var(--serious); }
+
+  /* 1 · Vast.ai */
+  #vast-wrap { flex: 1; min-height: 0; position: relative; background: var(--surface-2); border-radius: 6px; overflow: hidden; }
+  #vast-img { width: 100%; height: 100%; object-fit: contain; display: none; }
+  #vast-empty {
+    position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 6px; color: var(--text-muted); text-align: center; padding: 16px;
+  }
+
+  /* 2 · nvidia-smi */
+  #gpus { display: flex; flex-direction: column; gap: 7px; flex: 1; min-height: 0; overflow: hidden; }
+  .gpu { display: grid; grid-template-columns: 150px 1fr 1fr 120px; gap: 4px 10px; align-items: center; }
+  .gpu .name { font-family: var(--mono); font-size: 11px; color: var(--text-secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .gpu .name b { color: var(--text-primary); font-size: 13px; margin-right: 4px; }
+  .meter { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .meter .lbl { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-secondary); }
+  .meter .lbl .val { font-family: var(--mono); color: var(--text-primary); }
+  .track { height: 8px; background: var(--seq-track); border-radius: 4px; overflow: hidden; }
+  .fill { height: 100%; background: var(--series-1); border-radius: 4px; transition: width .4s; }
+  .gpu .pt { font-family: var(--mono); font-size: 12px; text-align: right; color: var(--text-primary); }
+  .gpu .pt span { color: var(--text-muted); font-size: 11px; }
+  .trainrow {
+    margin-top: auto; border-top: 1px solid var(--grid); padding-top: 6px;
+    display: grid; grid-template-columns: repeat(6, auto); gap: 2px 14px; justify-content: start;
+  }
+  .trainrow .k { color: var(--text-muted); font-size: 10px; text-transform: uppercase; letter-spacing: .4px; }
+  .trainrow .v { font-family: var(--mono); font-size: 13px; }
+
+  /* 3 · charts */
+  #charts { flex: 1; display: grid; grid-template-columns: 1.55fr 1fr; gap: 10px; min-height: 0; }
+  .chart { display: flex; flex-direction: column; min-height: 0; min-width: 0; position: relative; }
+  .chart .head { display: flex; align-items: baseline; gap: 10px; font-size: 11px; color: var(--text-secondary); margin-bottom: 2px; }
+  .chart .head .t { color: var(--text-primary); font-weight: 600; font-size: 12px; }
+  .legend { display: inline-flex; align-items: center; gap: 4px; }
+  .legend i { display: inline-block; width: 14px; height: 2px; border-radius: 1px; }
+  .legend i.dot { width: 8px; height: 8px; border-radius: 50%; }
+  .chart canvas { flex: 1; width: 100%; min-height: 0; display: block; }
+  .tip {
+    position: absolute; pointer-events: none; display: none; z-index: 5;
+    background: var(--surface-2); border: 1px solid var(--axis); border-radius: 6px; padding: 5px 7px;
+    font: 11px/1.35 var(--mono); color: var(--text-primary); white-space: nowrap; box-shadow: 0 4px 14px rgba(0,0,0,.45);
+  }
+  .tip .sw { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; }
+
+  /* 4 · eval */
+  #evals { display: flex; flex-direction: column; gap: 9px; flex: 1; min-height: 0; overflow: hidden; }
+  .ev { display: grid; grid-template-columns: 118px 1fr 112px; gap: 3px 10px; align-items: center; }
+  .ev .lab { font-weight: 600; font-size: 13px; }
+  .ev .lab { min-width: 0; }
+  .ev .lab small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 400; font-size: 10px; color: var(--text-muted); font-family: var(--mono); }
+  .ev .track { height: 12px; border-radius: 6px; }
+  .ev .fill { border-radius: 6px; }
+  .ev .cnt { font-family: var(--mono); font-size: 13px; text-align: right; }
+  .ev .cnt span { color: var(--text-muted); font-size: 11px; }
+  .ev .meta { grid-column: 2 / 4; display: flex; gap: 12px; font-size: 11px; color: var(--text-secondary); font-family: var(--mono); overflow: hidden; white-space: nowrap; }
+  .ev .meta .err { color: var(--text-secondary); }
+  .ev .meta .err::before { content: "▲ "; color: var(--serious); }
+  .ev .meta .ok::before { content: "● "; color: var(--good); }
+  #val-summary { margin-top: auto; border-top: 1px solid var(--grid); padding-top: 6px; display: flex; gap: 18px; align-items: baseline; }
+  #val-summary .big { font: 600 22px/1 var(--mono); }
+  #val-summary .k { color: var(--text-muted); font-size: 10px; text-transform: uppercase; letter-spacing: .4px; display: block; }
+</style>
+</head>
+<body>
+<header>
+  <h1>ShopSnap · LoRA live</h1>
+  <div class="kv"><span class="v" id="clock">----:--:-- --:--:-- UTC</span></div>
+  <div class="kv"><span class="k">nonce</span><span class="v" id="nonce">—</span></div>
+  <div class="kv"><span class="k">tag</span><span class="v" id="tag">—</span></div>
+  <div class="kv"><span class="k">commit</span><span class="v" id="commit">—</span></div>
+  <div class="kv"><span class="k">phase</span><span class="v" id="phase">—</span></div>
+  <div class="spacer"></div>
+  <span class="badge dry" id="dry" style="display:none"><span class="dot" style="background:var(--warning)"></span>DRY-RUN</span>
+  <span class="badge" id="feed"><span class="dot"></span><span id="feed-text">feed …</span></span>
+</header>
+
+<main>
+  <section id="p-vast" aria-label="Vast.ai Instances">
+    <h2><span class="n">1</span>Vast.ai Instances <span class="sub" id="vast-age">—</span></h2>
+    <div id="vast-wrap">
+      <img id="vast-img" alt="Vast.ai Instances (blurred screenshot)">
+      <div id="vast-empty"><div style="font-size:13px;color:var(--text-secondary)">ยังไม่มีภาพ Vast.ai</div>
+        <div>capture.mjs จะจับหน้า console.vast.ai/instances ทุก 20 s เบลออีเมล ยอดเงิน API key แล้ว scp มาที่ vast.jpg</div></div>
+    </div>
+  </section>
+
+  <section id="p-gpu" aria-label="nvidia-smi">
+    <h2><span class="n">2</span>nvidia-smi <span class="sub" id="gpu-sub">—</span></h2>
+    <div id="gpus"><div class="muted">รอข้อมูล…</div></div>
+    <div class="trainrow" id="trainrow"></div>
+  </section>
+
+  <section id="p-curves" aria-label="loss และ acc_mean">
+    <h2><span class="n">3</span>Loss · acc_mean <span class="sub" id="curves-sub">—</span></h2>
+    <div id="charts">
+      <div class="chart" id="c-loss">
+        <div class="head"><span class="t">loss</span>
+          <span class="legend"><i style="background:var(--series-1)"></i>train_loss</span>
+          <span class="legend"><i class="dot" style="background:var(--series-2)"></i>val_loss</span>
+          <span style="margin-left:auto" class="muted">x = step</span></div>
+        <canvas id="cv-loss" aria-label="train and validation loss by step"></canvas>
+        <div class="tip"></div>
+      </div>
+      <div class="chart" id="c-acc">
+        <div class="head"><span class="t">acc_mean (val, %)</span><span style="margin-left:auto" class="muted">x = step</span></div>
+        <canvas id="cv-acc" aria-label="validation acc_mean by step"></canvas>
+        <div class="tip"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="p-eval" aria-label="eval progress">
+    <h2><span class="n">4</span>ความคืบหน้า eval <span class="sub" id="eval-sub">—</span></h2>
+    <div id="evals"><div class="muted">รอข้อมูล…</div></div>
+    <div id="val-summary"></div>
+  </section>
+</main>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const POLL_MS = 2000;
+const css = getComputedStyle(document.documentElement);
+const C = (n) => css.getPropertyValue(n).trim();
+const COL = {
+  s1: C("--series-1"), s2: C("--series-2"), s3: C("--series-3"), grid: C("--grid"), axis: C("--axis"),
+  text: C("--text-secondary"), muted: C("--text-muted"), surface: C("--surface-1"),
+};
+let state = null, lastOkMs = 0, lastErr = null, vastKey = null;
+
+const pad = (n, w = 2) => String(n).padStart(w, "0");
+function utcText(d) {
+  return `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())} ` +
+         `${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}:${pad(d.getUTCSeconds())} UTC`;
+}
+function esc(s) { return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+function num(v) { const x = typeof v === "number" ? v : parseFloat(v); return Number.isFinite(x) ? x : null; }
+function fmt(v, d = 2) { const x = num(v); return x === null ? "—" : x.toFixed(d); }
+function fmtInt(v) { const x = num(v); return x === null ? "—" : Math.round(x).toLocaleString("en-US"); }
+function age(s) {
+  const x = num(s); if (x === null) return "—";
+  if (x < 90) return `${x.toFixed(x < 10 ? 1 : 0)} s`;
+  if (x < 5400) return `${Math.round(x / 60)} min`;
+  return `${(x / 3600).toFixed(1)} h`;
+}
+function sci(v) { const x = num(v); return x === null ? "—" : (Math.abs(x) < 0.01 && x !== 0 ? x.toExponential(2) : x.toPrecision(3)); }
+
+/* ---------------------------------------------------------------- header */
+function tickClock() { $("clock").textContent = utcText(new Date()); }
+setInterval(tickClock, 250); tickClock();
+
+function renderHeader(s) {
+  $("nonce").textContent = s.nonce || "(ไม่ได้ตั้ง NONCE)";
+  $("nonce").className = "v" + (s.nonce ? "" : " warn-text");
+  $("tag").textContent = s.tag || "—";
+  const c = s.commit || {};
+  $("commit").textContent = c.sha ? c.sha.slice(0, 12) : "ไม่มี commit";
+  $("commit").className = "v" + (c.sha ? "" : " warn-text");
+  $("commit").title = c.sha || c.error || "";
+  $("phase").textContent = s.phase || "—";
+  $("dry").style.display = s.dry_run ? "" : "none";
+}
+function renderFeedBadge() {
+  const b = $("feed"), t = $("feed-text");
+  const a = lastOkMs ? (Date.now() - lastOkMs) / 1000 : Infinity;
+  b.className = "badge " + (a < 6 ? "good" : a < 30 ? "warning" : "critical");
+  t.textContent = !lastOkMs ? "feed ไม่ตอบ" : a < 6 ? "feed live" : `feed หยุด ${age(a)}`;
+  if (lastErr && a >= 6) b.title = lastErr;
+}
+setInterval(renderFeedBadge, 1000);
+
+/* ---------------------------------------------------------------- 1 · vast */
+function renderVast(v) {
+  const img = $("vast-img"), empty = $("vast-empty");
+  if (!v || !v.exists) {
+    if (v && v.uploading && vastKey) return;   // keep the last good image while a new one is uploading
+    img.style.display = "none"; empty.style.display = "";
+    $("vast-age").textContent = v && v.uploading ? "กำลังอัปโหลด…" : "ไม่มีภาพ";
+    vastKey = null; return;
+  }
+  const key = `${v.mtime_utc}|${v.bytes}`;
+  if (key !== vastKey) {
+    vastKey = key;
+    const next = new Image();
+    next.id = "vast-img"; next.alt = img.alt;
+    next.onload = () => {            // swap in the already-decoded image (no second no-store fetch)
+      if (vastKey !== key) return;
+      $("vast-img").replaceWith(next); next.style.display = "block"; empty.style.display = "none";
+    };
+    next.src = `vast.jpg?m=${encodeURIComponent(key)}`;
+  }
+  const a = num(v.age_s);
+  const el = $("vast-age");
+  el.textContent = `ภาพเมื่อ ${age(a)} ก่อน · ${String(v.mtime_utc || "").slice(11, 19)} UTC`;
+  el.className = "sub" + (a !== null && a > 60 ? " warn-text" : "");
+}
+
+/* ---------------------------------------------------------------- 2 · gpu */
+function meter(label, valText, frac) {
+  const w = Math.max(0, Math.min(1, frac ?? 0)) * 100;
+  return `<div class="meter"><div class="lbl"><span>${label}</span><span class="val">${valText}</span></div>` +
+         `<div class="track"><div class="fill" style="width:${w.toFixed(1)}%"></div></div></div>`;
+}
+function renderGpu(s) {
+  const box = $("gpus"), g = s.gpus || [], ge = (s.gpu || {}).error;
+  $("gpu-sub").textContent = ge ? "" : `${g.length} GPU · ${String((s.gpu || {}).ts_utc || "").slice(11, 19)} UTC`;
+  if (ge) box.innerHTML = `<div class="crit-text">▲ nvidia-smi: ${esc(ge)}</div>`;
+  else if (!g.length) box.innerHTML = `<div class="muted">ไม่พบ GPU</div>`;
+  else box.innerHTML = g.map((x) => {
+    const util = num(x.util), mu = num(x.mem_used), mt = num(x.mem_total);
+    const hot = num(x.temp) !== null && num(x.temp) >= 83;
+    return `<div class="gpu">
+      <div class="name" title="${esc(x.name)}"><b>GPU ${esc(x.index)}</b>${esc(String(x.name || "").replace(/^NVIDIA (GeForce )?/, ""))}</div>
+      ${meter("util", util === null ? "—" : `${util.toFixed(0)} %`, util === null ? 0 : util / 100)}
+      ${meter("memory", mu === null ? "—" : `${(mu / 1024).toFixed(1)} / ${mt === null ? "?" : (mt / 1024).toFixed(1)} GiB`, mu !== null && mt ? mu / mt : 0)}
+      <div class="pt">${fmt(x.power, 0)}<span> W</span> · <span class="${hot ? "crit-text" : ""}" style="color:${hot ? "" : "var(--text-primary)"};font-size:12px">${fmt(x.temp, 0)}</span><span> °C</span></div>
+    </div>`;
+  }).join("");
+
+  const t = s.train || {}, last = t.last || {};
+  const cells = t.exists && t.rows ? [
+    ["step", fmtInt(last.step)], ["epoch", fmt(last.epoch, 2)], ["train_loss", fmt(last.train_loss, 4)],
+    ["lr", sci(last.lr)], ["gpu_mem", last.gpu_mem_mb ? `${(num(last.gpu_mem_mb) / 1024).toFixed(1)} GiB` : "—"],
+    ["log age", age(t.age_s)],
+  ] : [["train-log.csv", "ยังไม่มี"]];
+  $("trainrow").innerHTML = cells.map(([k, v]) => `<div><span class="k">${k}</span><div class="v">${esc(v)}</div></div>`).join("");
+}
+
+/* ---------------------------------------------------------------- 3 · charts */
+function niceTicks(lo, hi, n) {
+  if (!(hi > lo)) { hi = lo + 1; }
+  const raw = (hi - lo) / n, p = Math.pow(10, Math.floor(Math.log10(raw)));
+  const step = [1, 2, 2.5, 5, 10].map((m) => m * p).find((s) => s >= raw) || raw;
+  const out = []; for (let v = Math.ceil(lo / step) * step; v <= hi + step * 1e-9; v += step) out.push(+v.toFixed(10));
+  return { ticks: out, step };
+}
+const charts = {};
+function setupCanvas(cv) {
+  const dpr = window.devicePixelRatio || 1, r = cv.getBoundingClientRect();
+  const W = Math.max(50, Math.floor(r.width)), H = Math.max(50, Math.floor(r.height));
+  if (cv.width !== W * dpr || cv.height !== H * dpr) { cv.width = W * dpr; cv.height = H * dpr; }
+  const ctx = cv.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return { ctx, W, H };
+}
+/** series: [{name, color, xs, ys, kind:'line'|'points+line', fmt}] · opts: {yMin, yMax, yFmt, empty} */
+function drawChart(id, series, opts) {
+  const cv = $(id), { ctx, W, H } = setupCanvas(cv);
+  const m = { l: 40, r: 10, t: 6, b: 20 };
+  ctx.clearRect(0, 0, W, H);
+  const xsAll = [], ysAll = [];
+  series.forEach((s) => s.xs.forEach((x, i) => { const y = s.ys[i]; if (Number.isFinite(x) && Number.isFinite(y)) { xsAll.push(x); ysAll.push(y); } }));
+  ctx.font = "11px " + getComputedStyle(document.body).fontFamily;
+  if (!xsAll.length) {
+    ctx.fillStyle = COL.muted; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText(opts.empty || "ยังไม่มีข้อมูล", W / 2, H / 2);
+    charts[id] = null; return;
+  }
+  let x0 = opts.xMin ?? Math.min(...xsAll), x1 = opts.xMax ?? Math.max(...xsAll); if (x1 === x0) { x0 -= 1; x1 += 1; }
+  let y0 = opts.yMin ?? Math.min(...ysAll), y1 = opts.yMax ?? Math.max(...ysAll);
+  if (opts.yMin === undefined) { const span = (y1 - y0) || Math.abs(y1) || 1; y0 = Math.max(0, y0 - span * 0.08); }
+  if (opts.yMax === undefined) { const span = (y1 - y0) || 1; y1 = y1 + span * 0.08; }
+  if (y1 === y0) y1 = y0 + 1;
+  const yt = niceTicks(y0, y1, 4); y0 = Math.min(y0, yt.ticks[0]); y1 = Math.max(y1, yt.ticks[yt.ticks.length - 1]);
+  const px = (x) => m.l + (x - x0) / (x1 - x0) * (W - m.l - m.r);
+  const py = (y) => H - m.b - (y - y0) / (y1 - y0) * (H - m.t - m.b);
+
+  // grid + axes (recessive)
+  ctx.lineWidth = 1; ctx.strokeStyle = COL.grid; ctx.fillStyle = COL.muted;
+  ctx.textAlign = "right"; ctx.textBaseline = "middle";
+  yt.ticks.forEach((v) => {
+    const y = Math.round(py(v)) + 0.5; ctx.beginPath(); ctx.moveTo(m.l, y); ctx.lineTo(W - m.r, y); ctx.stroke();
+    ctx.fillText(opts.yFmt ? opts.yFmt(v) : String(+v.toFixed(3)), m.l - 5, y);
+  });
+  const xt = niceTicks(x0, x1, Math.max(2, Math.floor((W - m.l - m.r) / 70)));
+  ctx.textAlign = "center"; ctx.textBaseline = "top";
+  xt.ticks.forEach((v) => { if (v >= x0 && v <= x1) ctx.fillText(fmtInt(v), px(v), H - m.b + 4); });
+  ctx.strokeStyle = COL.axis; ctx.beginPath(); ctx.moveTo(m.l, H - m.b + 0.5); ctx.lineTo(W - m.r, H - m.b + 0.5); ctx.stroke();
+
+  // marks
+  series.forEach((s) => {
+    const pts = s.xs.map((x, i) => [x, s.ys[i]]).filter(([x, y]) => Number.isFinite(x) && Number.isFinite(y));
+    if (!pts.length) return;
+    ctx.strokeStyle = s.color; ctx.lineWidth = s.width || 2; ctx.lineJoin = "round"; ctx.lineCap = "round";
+    ctx.beginPath(); pts.forEach(([x, y], i) => (i ? ctx.lineTo(px(x), py(y)) : ctx.moveTo(px(x), py(y)))); ctx.stroke();
+    if (s.markers) pts.forEach(([x, y]) => {
+      ctx.beginPath(); ctx.arc(px(x), py(y), 4.5, 0, Math.PI * 2); ctx.fillStyle = s.color; ctx.fill();
+      ctx.lineWidth = 2; ctx.strokeStyle = COL.surface; ctx.stroke();
+    });
+    // direct label at the last point (selective: last value only)
+    const [lx, ly] = pts[pts.length - 1];
+    if (s.label) {
+      ctx.fillStyle = C("--text-primary"); ctx.textAlign = "right"; ctx.textBaseline = "bottom";
+      ctx.fillText(s.label(ly), Math.min(px(lx), W - m.r) - 2, py(ly) - 6);
+    }
+  });
+  charts[id] = { series, px, py, m, W, H, x0, x1 };
+}
+function hookHover(id) {
+  const cv = $(id), tip = cv.parentElement.querySelector(".tip");
+  cv.addEventListener("mousemove", (ev) => {
+    const ch = charts[id]; if (!ch) { tip.style.display = "none"; return; }
+    const r = cv.getBoundingClientRect(), mx = ev.clientX - r.left;
+    let best = null;
+    ch.series.forEach((s) => s.xs.forEach((x, i) => {
+      if (!Number.isFinite(x) || !Number.isFinite(s.ys[i])) return;
+      const d = Math.abs(ch.px(x) - mx); if (!best || d < best.d) best = { d, x, s };
+    }));
+    if (!best || best.d > 40) { tip.style.display = "none"; return; }
+    const rows = ch.series.map((s) => {
+      let j = -1, dj = Infinity; s.xs.forEach((x, i) => { const d = Math.abs(x - best.x); if (d < dj && Number.isFinite(s.ys[i])) { dj = d; j = i; } });
+      if (j < 0 || ch.px(Math.abs(s.xs[j] - best.x) + ch.x0) - ch.px(ch.x0) > 12) return "";
+      return `<div><span class="sw" style="background:${s.color}"></span>${esc(s.name)} ${esc(s.fmt(s.ys[j]))}</div>`;
+    }).join("");
+    tip.innerHTML = `<div class="muted">step ${fmtInt(best.x)}</div>${rows}`;
+    tip.style.display = "block";
+    const left = Math.min(Math.max(0, ch.px(best.x) + 10), r.width - tip.offsetWidth - 4);
+    tip.style.left = `${left}px`; tip.style.top = "22px";
+  });
+  cv.addEventListener("mouseleave", () => { tip.style.display = "none"; });
+}
+function renderCurves(s) {
+  const t = (s.train || {}).points || {}, v = (s.val || {}).points || {};
+  const tx = (t.step || []).map(num), ty = (t.train_loss || []).map(num);
+  const vx = (v.step || []).map(num), vl = (v.val_loss || []).map(num), va = (v.val_metric || []).map(num);
+  const allX = [...tx, ...vx].filter(Number.isFinite);           // one shared step axis for both charts
+  const xd = allX.length ? { xMin: Math.min(0, ...allX), xMax: Math.max(...allX) } : {};
+  drawChart("cv-loss", [
+    { name: "train_loss", color: COL.s1, xs: tx, ys: ty, width: 1.5, fmt: (y) => y.toFixed(4) },
+    { name: "val_loss", color: COL.s2, xs: vx, ys: vl, markers: true, fmt: (y) => y.toFixed(4), label: (y) => y.toFixed(3) },
+  ], { ...xd, yFmt: (y) => (+y.toFixed(3)).toString(), empty: "ยังไม่มี train-log.csv" });
+  const accVals = va.filter(Number.isFinite);
+  const lo = accVals.length ? Math.max(0, Math.floor((Math.min(...accVals) - 5) / 10) * 10) : 0;
+  drawChart("cv-acc", [
+    { name: "acc_mean", color: COL.s3, xs: vx, ys: va, markers: true, fmt: (y) => `${y.toFixed(2)} %`, label: (y) => `${y.toFixed(1)} %` },
+  ], { ...xd, yMin: lo, yMax: 100, yFmt: (y) => `${y.toFixed(0)}`, empty: "ยังไม่มี val-log.csv (รอรอบ validation)" });
+  const tr = s.train || {}, vr = s.val || {};
+  $("curves-sub").textContent = `train ${fmtInt(tr.rows || 0)} แถว · val ${fmtInt(vr.rows || 0)} รอบ` +
+    ((tr.bad_rows || vr.bad_rows) ? ` · แถวเสีย ${(tr.bad_rows || 0) + (vr.bad_rows || 0)}` : "");
+}
+hookHover("cv-loss"); hookHover("cv-acc");
+
+/* ---------------------------------------------------------------- 4 · eval */
+function renderEval(s) {
+  const ev = s.eval || [];
+  $("eval-sub").textContent = ev.length ? `${ev.filter((e) => e.total && e.done >= e.total).length}/${ev.length} ชุดครบ` : "";
+  $("evals").innerHTML = ev.length ? ev.map((e) => {
+    const total = num(e.total) || 0, done = num(e.done) || 0, frac = total ? done / total : 0;
+    const ups = Object.entries(e.upstreams || {}).sort().map(([k, n]) => `${esc(k.replace(/^127\.0\.0\.1:/, ":"))} ${fmtInt(n)}`).join(" · ");
+    const status = !e.exists ? `<span class="muted">ยังไม่เริ่ม</span>`
+      : e.errors ? `<span class="err">error ${fmtInt(e.errors)}</span>` : `<span class="ok">ไม่มี error</span>`;
+    return `<div class="ev">
+      <div class="lab">${esc(e.label)}<small>${esc(String(e.path || "").split("/").pop())}</small></div>
+      <div class="track"><div class="fill" style="width:${(Math.min(1, frac) * 100).toFixed(1)}%;${done >= total && total ? "" : ""}"></div></div>
+      <div class="cnt">${fmtInt(done)}<span> / ${fmtInt(total)}</span> <span>${total ? Math.floor(frac * 100) : 0}%</span></div>
+      <div class="meta">${status}${ups ? `<span>upstream ${ups}</span>` : ""}${e.bad_lines ? `<span class="warn-text">บรรทัดเสีย ${fmtInt(e.bad_lines)}</span>` : ""}${e.exists ? `<span class="muted">อัปเดต ${age(e.age_s)} ก่อน</span>` : ""}</div>
+    </div>`;
+  }).join("") : `<div class="muted">ไม่มีข้อมูล eval</div>`;
+
+  const vl = (s.val || {}).last;
+  $("val-summary").innerHTML = vl
+    ? `<div><span class="k">acc_mean ล่าสุด (validation)</span><span class="big">${fmt(vl.val_metric, 2)} %</span></div>
+       <div><span class="k">val_loss</span><span class="big" style="font-size:16px">${fmt(vl.val_loss, 4)}</span></div>
+       <div><span class="k">ที่ step · epoch</span><span class="big" style="font-size:16px">${fmtInt(vl.step)} · ${fmt(vl.epoch, 2)}</span></div>`
+    : `<span class="muted">ยังไม่มีรอบ validation</span>`;
+}
+
+/* ---------------------------------------------------------------- loop */
+function render() {
+  if (!state) return;
+  for (const f of [renderHeader, renderVast.bind(null, state.vast), renderGpu, renderCurves, renderEval]) {
+    try { f(state); } catch (e) { console.error(e); }
+  }
+  renderFeedBadge();
+}
+async function poll() {
+  try {
+    const r = await fetch("api/state", { cache: "no-store" });
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    state = await r.json(); lastOkMs = Date.now(); lastErr = null;
+    render();
+  } catch (e) { lastErr = String(e); renderFeedBadge(); }
+  finally { setTimeout(poll, POLL_MS); }
+}
+window.addEventListener("resize", render);
+poll();
+</script>
+</body>
+</html>

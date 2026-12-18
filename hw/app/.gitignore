@@ -1,0 +1,9 @@
+.env
+logs/*.log
+nginx/api_key.conf
+web/node_modules
+web/.next
+web/next-env.d.ts
+web/*.tsbuildinfo
+**/__pycache__
+**/.pytest_cache

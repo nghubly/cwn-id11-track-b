@@ -1,0 +1,3662 @@
+{
+  "config": {
+    "argv": [
+      "/usr/bin/node",
+      "/workspace/plans/shopsnap/app/e2e/node_modules/.bin/playwright",
+      "test",
+      "--reporter=line,json"
+    ],
+    "configFile": "/workspace/plans/shopsnap/app/e2e/playwright.config.ts",
+    "rootDir": "/workspace/plans/shopsnap/app/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/workspace/plans/shopsnap/app/e2e/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/workspace/plans/shopsnap/app/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "/.*\\.spec\\.ts$/"
+        ],
+        "timeout": 240000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/workspace/plans/shopsnap/app/e2e/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "/workspace/plans/shopsnap/app/e2e",
+        "snapshotDir": "/workspace/plans/shopsnap/app/e2e",
+        "testIgnore": [],
+        "testMatch": {},
+        "timeout": 240000,
+        "use": {
+          "baseURL": "http://127.0.0.1:3431",
+          "testIdAttribute": "data-testid",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "acceptDownloads": true,
+          "timezoneId": "Asia/Bangkok",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "line"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "shopsnap.spec.ts",
+      "file": "shopsnap.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Smoke · V1",
+          "file": "shopsnap.spec.ts",
+          "line": 354,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-AUTH-1 · TC-AUTH-2 · TC-AUTH-3 · health · build-stamp · login-error",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5197,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T08:18:47.615Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "354a766ea08939f7251f-61cea5786169c68ee30a",
+              "file": "shopsnap.spec.ts",
+              "line": 357,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "ส่วน 2 · R1–R4 · G7 · MOCK",
+          "file": "shopsnap.spec.ts",
+          "line": 425,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-R1-1 · kA_f49_d100.jpg → ALERT",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3156,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T08:18:53.047Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "354a766ea08939f7251f-4cd77a3f7e8b41a16dff",
+              "file": "shopsnap.spec.ts",
+              "line": 442,
+              "column": 5
+            },
+            {
+              "title": "TC-R1-2 · kA_f50_d100.jpg → WARN",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3130,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T08:19:01.314Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "354a766ea08939f7251f-8ef4d082c521f08ae964",
+              "file": "shopsnap.spec.ts",
+              "line": 442,
+              "column": 5
+            },
+            {
+              "title": "TC-R1-3 · kA_f51_d100.jpg → WARN",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3157,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T08:19:04.449Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "354a766ea08939f7251f-d86c52fd200e718a2e68",
+              "file": "shopsnap.spec.ts",
+              "line": 442,
+              "column": 5
+            },
+            {
+              "title": "TC-R1-4 · kA_f79_d100.jpg → WARN",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3189,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T08:19:07.610Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "354a766ea08939f7251f-eabc71e82901a54da4c5",
+              "file": "shopsnap.spec.ts",
+              "line": 442,
+              "column": 5
+            },
+            {
+              "title": "TC-R1-5 · kA_f80_d100.jpg → OK",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3204,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T08:19:10.804Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "354a766ea08939f7251f-8185c72c4927d2dd7197",
+              "file": "shopsnap.spec.ts",
+              "line": 442,
+              "column": 5
+            },
+            {
+              "title": "TC-R1-6 · kA_f81_d100.jpg → OK",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3250,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T08:19:14.017Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "354a766ea08939f7251f-f12ef995cae7714bddf3",
+              "file": "shopsnap.spec.ts",
+              "line": 442,
+              "column": 5
+            },
+            {
+              "title": "TC-R2-1 · kA_f90_d19.jpg → WARN",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3135,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T08:19:17.272Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "354a766ea08939f7251f-f9af91ed190b2a897fd4",
+              "file": "shopsnap.spec.ts",
+              "line": 442,
+              "column": 5
+            },
+            {
+              "title": "TC-R2-2 · kA_f90_d20.jpg → OK",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3228,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T08:19:20.411Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "354a766ea08939f7251f-f1918809497a5eb9c6ee",
+              "file": "shopsnap.spec.ts",
+              "line": 442,
+              "column": 5
+            },
+            {
+              "title": "TC-R2-3 · kA_f90_d21.jpg → OK",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3104,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T08:19:23.644Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "354a766ea08939f7251f-bc190f1a1a4c1b70e970",
+              "file": "shopsnap.spec.ts",
+              "line": 442,
+              "column": 5
+            },
+            {
+              "title": "TC-R2-4 · kA_f90_d199.jpg → OK",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3183,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T08:19:26.754Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "354a766ea08939f7251f-e2a490d557b20eba0d1e",
+              "file": "shopsnap.spec.ts",
+              "line": 442,
+              "column": 5
+            },
+            {
+              "title": "TC-R2-5 · kA_f90_d200.jpg → OK",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3185,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T08:19:29.941Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "354a766ea08939f7251f-d1cd4ecb347e3111bd02",
+              "file": "shopsnap.spec.ts",
+              "line": 442,
+              "column": 5
+            },
+            {
+              "title": "TC-R2-6 · kA_f90_d201.jpg → WARN",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3115,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T08:19:33.130Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "354a766ea08939f7251f-47e3709cd676c805264e",
+              "file": "shopsnap.spec.ts",
+              "line": 442,
+              "column": 5
+            },
+            {
+              "title": "TC-R3-1 · kP_f90_d100.jpg → WARN",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3168,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T08:19:36.251Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "354a766ea08939f7251f-fbf660ba72440d49dcf9",
+              "file": "shopsnap.spec.ts",
+              "line": 442,
+              "column": 5
+            },
+            {
+              "title": "TC-R3-2 · kA_f90_d100.jpg → OK",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3237,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T08:19:39.423Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "354a766ea08939f7251f-b85185b130c0ddbb828b",
+              "file": "shopsnap.spec.ts",
+              "line": 442,
+              "column": 5
+            },
+            {
+              "title": "TC-R3-3 · kC_f90_d100.jpg → OK",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3125,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T08:19:42.664Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "354a766ea08939f7251f-fa51ce4d3cc2f8525813",
+              "file": "shopsnap.spec.ts",
+              "line": 442,
+              "column": 5
+            },
+            {
+              "title": "TC-R3-4 · kF_f90_d100.jpg → OK",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3080,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T08:19:45.792Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "354a766ea08939f7251f-391ba092e1b64e1fbee6",
+              "file": "shopsnap.spec.ts",
+              "line": 442,
+              "column": 5
+            },
+            {
+              "title": "TC-R4-1 · kA_f90_d100_w49.jpg → INVALID",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3113,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T08:19:48.877Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "354a766ea08939f7251f-47c05c74f2944c8c025e",
+              "file": "shopsnap.spec.ts",
+              "line": 442,
+              "column": 5
+            },
+            {
+              "title": "TC-R4-2 · kA_f90_d100_w50.jpg → OK",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3320,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T08:19:51.993Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "354a766ea08939f7251f-b03c2148086492cdd399",
+              "file": "shopsnap.spec.ts",
+              "line": 442,
+              "column": 5
+            },
+            {
+              "title": "TC-R4-3 · kA_f90_d100_w51.jpg → OK",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3052,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T08:19:55.317Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "354a766ea08939f7251f-49e921a358a31395b806",
+              "file": "shopsnap.spec.ts",
+              "line": 442,
+              "column": 5
+            },
+            {
+              "title": "TC-PRI-1 · kP_f40_d100.jpg → ALERT",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3239,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T08:19:58.373Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "354a766ea08939f7251f-0409a4cfb92798e4e54d",
+              "file": "shopsnap.spec.ts",
+              "line": 442,
+              "column": 5
+            },
+            {
+              "title": "TC-PRI-2 · kA_f40_d100_w49.jpg → INVALID",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3372,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T08:20:01.616Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "354a766ea08939f7251f-49a33a852bedfa762f1c",
+              "file": "shopsnap.spec.ts",
+              "line": 442,
+              "column": 5
+            },
+            {
+              "title": "TC-MOCK-1 · shirt.jpg → OK",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3285,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T08:20:04.993Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "354a766ea08939f7251f-ee05675ffb38ed070dd8",
+              "file": "shopsnap.spec.ts",
+              "line": 442,
+              "column": 5
+            },
+            {
+              "title": "TC-R4-4 · kA_f90_d100_h49.jpg → INVALID",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3411,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T08:20:08.283Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "354a766ea08939f7251f-48d3a4d027a227284558",
+              "file": "shopsnap.spec.ts",
+              "line": 442,
+              "column": 5
+            },
+            {
+              "title": "TC-R1-7 · kA_f0_d100.jpg → ALERT",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3574,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T08:20:11.699Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "354a766ea08939f7251f-3bfe26f736d60d818ca6",
+              "file": "shopsnap.spec.ts",
+              "line": 442,
+              "column": 5
+            },
+            {
+              "title": "TC-R1-7 · kA_f100_d100.jpg → OK",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3566,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T08:20:15.276Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "354a766ea08939f7251f-7b12799069acd875e833",
+              "file": "shopsnap.spec.ts",
+              "line": 442,
+              "column": 5
+            },
+            {
+              "title": "TC-R2-7 · kA_f90_d0.jpg → WARN",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3261,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T08:20:18.849Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "354a766ea08939f7251f-70e18b5a3d6e87540e95",
+              "file": "shopsnap.spec.ts",
+              "line": 442,
+              "column": 5
+            },
+            {
+              "title": "TC-PRI-3 · kP_f90_d19.jpg → WARN",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3339,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T08:20:22.116Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "354a766ea08939f7251f-1f147df14535f7e76752",
+              "file": "shopsnap.spec.ts",
+              "line": 442,
+              "column": 5
+            },
+            {
+              "title": "TC-PRI-4 · kP_f60_d250.jpg → WARN",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3198,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T08:20:25.462Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "354a766ea08939f7251f-febd51810eb5e257e36f",
+              "file": "shopsnap.spec.ts",
+              "line": 442,
+              "column": 5
+            },
+            {
+              "title": "TC-MOCK-2 · kC_f85_d30_a.jpg → OK",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3359,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T08:20:28.667Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "354a766ea08939f7251f-18fb7923396bcb9417c2",
+              "file": "shopsnap.spec.ts",
+              "line": 442,
+              "column": 5
+            },
+            {
+              "title": "TC-MOCK-3 · kA_f101_d100.jpg → OK",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3175,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T08:20:32.030Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "354a766ea08939f7251f-cf592116d211a91fda38",
+              "file": "shopsnap.spec.ts",
+              "line": 442,
+              "column": 5
+            },
+            {
+              "title": "TC-MOCK-3 · kA_f90_d2001.jpg → OK",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3336,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T08:20:35.210Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "354a766ea08939f7251f-768fc6c57bac500dc504",
+              "file": "shopsnap.spec.ts",
+              "line": 442,
+              "column": 5
+            },
+            {
+              "title": "TC-MOCK-4 · kP_f90_d100.png → WARN",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3357,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T08:20:38.554Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "354a766ea08939f7251f-152fb76b7d75f05c62dc",
+              "file": "shopsnap.spec.ts",
+              "line": 442,
+              "column": 5
+            },
+            {
+              "title": "แอตทริบิวต์ result-row ครบ (seq · upstream · request-id)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1923,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T08:20:41.920Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "354a766ea08939f7251f-fef02f3a0f58d007fa1b",
+              "file": "shopsnap.spec.ts",
+              "line": 466,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "G1 · ขนาดชุด",
+          "file": "shopsnap.spec.ts",
+          "line": 476,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-G1-1 · 0 รูป → submit-error",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7470,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T08:20:43.846Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "354a766ea08939f7251f-5bc4c6ad8e55d98696cb",
+              "file": "shopsnap.spec.ts",
+              "line": 480,
+              "column": 3
+            },
+            {
+              "title": "TC-G1-2 · 1 รูป → รับ",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6514,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T08:20:51.393Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "354a766ea08939f7251f-8fc7abb9b753dd364ed1",
+              "file": "shopsnap.spec.ts",
+              "line": 487,
+              "column": 5
+            },
+            {
+              "title": "TC-G1-3 · 29 รูป → รับ",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7205,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T08:20:57.913Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "354a766ea08939f7251f-6663a464cb18a989f8b9",
+              "file": "shopsnap.spec.ts",
+              "line": 487,
+              "column": 5
+            },
+            {
+              "title": "TC-G1-4 · 30 รูป → รับ และได้สถานะสุดท้ายครบภายใน 60 วินาที",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6864,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T08:21:05.124Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "354a766ea08939f7251f-cb066fecca5721d7f303",
+              "file": "shopsnap.spec.ts",
+              "line": 494,
+              "column": 3
+            },
+            {
+              "title": "TC-G1-5 · 31 รูป → ปฏิเสธทั้งชุด ไม่มีแถวใหม่",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7553,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T08:21:11.997Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "354a766ea08939f7251f-f64db9c802e7ccc809d8",
+              "file": "shopsnap.spec.ts",
+              "line": 501,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "G2 · ชนิดและขนาดไฟล์",
+          "file": "shopsnap.spec.ts",
+          "line": 509,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-G2-1 · kA_f90_d100_m1.jpg → รับ",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7313,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T08:21:19.559Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "354a766ea08939f7251f-f93280a5bcedab3e9f25",
+              "file": "shopsnap.spec.ts",
+              "line": 518,
+              "column": 5
+            },
+            {
+              "title": "TC-G2-2 · kA_f90_d100_eq.jpg → รับ",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7081,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T08:21:27.019Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "354a766ea08939f7251f-cdb462ccc33f03d758ed",
+              "file": "shopsnap.spec.ts",
+              "line": 518,
+              "column": 5
+            },
+            {
+              "title": "TC-G2-4 · kA_f90_d100.png → รับ",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6478,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T08:21:34.106Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "354a766ea08939f7251f-44e5ba48dc73fdb814d4",
+              "file": "shopsnap.spec.ts",
+              "line": 518,
+              "column": 5
+            },
+            {
+              "title": "TC-G2-3 · 5,242,881 ไบต์ + ไฟล์ดี 2 ไฟล์ → ปฏิเสธทั้งชุด",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 8277,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T08:21:40.590Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "354a766ea08939f7251f-64a4448b024588cd7445",
+              "file": "shopsnap.spec.ts",
+              "line": 526,
+              "column": 3
+            },
+            {
+              "title": "TC-G2-5 · kA_f90_d100.gif → ปฏิเสธ",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7788,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T08:21:48.874Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "354a766ea08939f7251f-f176b56b7cc7d0accf71",
+              "file": "shopsnap.spec.ts",
+              "line": 534,
+              "column": 5
+            },
+            {
+              "title": "TC-G2-6 · fake.jpg → ปฏิเสธ",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7448,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T08:21:56.669Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "354a766ea08939f7251f-c50bb35c16f28b54b748",
+              "file": "shopsnap.spec.ts",
+              "line": 534,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "G3 · ชุดด่วน",
+          "file": "shopsnap.spec.ts",
+          "line": 543,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-G3-1 · ด่วน 4 รูป → รับ · data-urgent=\"true\"",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2716,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T08:22:04.122Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "354a766ea08939f7251f-c785c0369db46eb62946",
+              "file": "shopsnap.spec.ts",
+              "line": 548,
+              "column": 5
+            },
+            {
+              "title": "TC-G3-2 · ด่วน 5 รูป → รับ · data-urgent=\"true\"",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2760,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T08:22:06.863Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "354a766ea08939f7251f-fc2953a873cf8c16ca1c",
+              "file": "shopsnap.spec.ts",
+              "line": 548,
+              "column": 5
+            },
+            {
+              "title": "TC-G3-4 · ไม่ติ๊ก 6 รูป → รับ · data-urgent=\"false\"",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2664,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T08:22:09.628Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "354a766ea08939f7251f-bd8b7f84e2beec560d05",
+              "file": "shopsnap.spec.ts",
+              "line": 548,
+              "column": 5
+            },
+            {
+              "title": "TC-G3-3 · ด่วน 6 รูป → ปฏิเสธทั้งชุด",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7856,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T08:22:12.295Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "354a766ea08939f7251f-0b6535b1e0664a7b5532",
+              "file": "shopsnap.spec.ts",
+              "line": 556,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "G4 · ลำดับ 4 : 1 (data-seq)",
+          "file": "shopsnap.spec.ts",
+          "line": 564,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-G4-1 · ปกติ 10 + ด่วน 5 + ด่วน 5 → U U U U N U U U U N U U N…",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 9146,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T08:22:20.157Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "354a766ea08939f7251f-bd5fff361cabe32df866",
+              "file": "shopsnap.spec.ts",
+              "line": 571,
+              "column": 3
+            },
+            {
+              "title": "TC-G4-2 · ด่วน 5 + 5 อย่างเดียว → seq 1–10 ติดกัน",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6901,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T08:22:29.356Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "354a766ea08939f7251f-4c63ae78d9a85cffc53b",
+              "file": "shopsnap.spec.ts",
+              "line": 599,
+              "column": 3
+            },
+            {
+              "title": "TC-G4-3 · ปกติ 3 รูปในชุดเดียว → seq 1–3 ตามลำดับไฟล์",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6796,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T08:22:36.266Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "354a766ea08939f7251f-e803b422f01d084fb858",
+              "file": "shopsnap.spec.ts",
+              "line": 614,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "G5 · ลองซ้ำ",
+          "file": "shopsnap.spec.ts",
+          "line": 625,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-G5-1 · fail2 → OK(3) · poison → ERROR(3) · ปกติ → OK(1)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/workspace/plans/shopsnap/app/e2e/shopsnap.spec.ts",
+                        "line": 625,
+                        "column": 6
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 8589,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T08:22:43.067Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "/workspace/plans/shopsnap/app/e2e/shopsnap.spec.ts",
+                            "line": 625,
+                            "column": 6
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "354a766ea08939f7251f-6e57190eba72a9cc5ee3",
+              "file": "shopsnap.spec.ts",
+              "line": 629,
+              "column": 3
+            },
+            {
+              "title": "TC-G5-5 · ส่งรูป poison เดิมใหม่ในชื่อ kA_f90_d100.jpg → รายการใหม่ OK · รายการเก่ายัง ERROR",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/workspace/plans/shopsnap/app/e2e/shopsnap.spec.ts",
+                        "line": 625,
+                        "column": 6
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6848,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T08:22:51.723Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "/workspace/plans/shopsnap/app/e2e/shopsnap.spec.ts",
+                            "line": 625,
+                            "column": 6
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "354a766ea08939f7251f-c771abcc3895d2c549f7",
+              "file": "shopsnap.spec.ts",
+              "line": 638,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "G6 · เพดาน 200 และ 429",
+          "file": "shopsnap.spec.ts",
+          "line": 650,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-G6-1 · P=170 + ปกติ 29 (199) → 201",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/workspace/plans/shopsnap/app/e2e/shopsnap.spec.ts",
+                        "line": 650,
+                        "column": 6
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5882,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T08:22:58.577Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "/workspace/plans/shopsnap/app/e2e/shopsnap.spec.ts",
+                            "line": 650,
+                            "column": 6
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "354a766ea08939f7251f-f1c89e5612048d90595e",
+              "file": "shopsnap.spec.ts",
+              "line": 671,
+              "column": 3
+            },
+            {
+              "title": "TC-G6-2 · P=170 + ปกติ 30 (200) → 201",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/workspace/plans/shopsnap/app/e2e/shopsnap.spec.ts",
+                        "line": 650,
+                        "column": 6
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5741,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T08:23:04.551Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "/workspace/plans/shopsnap/app/e2e/shopsnap.spec.ts",
+                            "line": 650,
+                            "column": 6
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "354a766ea08939f7251f-fa8ebccacf9bf6285bd6",
+              "file": "shopsnap.spec.ts",
+              "line": 680,
+              "column": 3
+            },
+            {
+              "title": "TC-G6-3 · P=200 + ปกติ 1 → 429 · Retry-After 60 · ไม่บันทึก",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/workspace/plans/shopsnap/app/e2e/shopsnap.spec.ts",
+                        "line": 650,
+                        "column": 6
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7572,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T08:23:10.300Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "/workspace/plans/shopsnap/app/e2e/shopsnap.spec.ts",
+                            "line": 650,
+                            "column": 6
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "354a766ea08939f7251f-12df1f2cdefdd5741055",
+              "file": "shopsnap.spec.ts",
+              "line": 691,
+              "column": 3
+            },
+            {
+              "title": "TC-G6-4 · P=200 + ปกติ 8 → 429 · Retry-After 60",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/workspace/plans/shopsnap/app/e2e/shopsnap.spec.ts",
+                        "line": 650,
+                        "column": 6
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7852,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T08:23:17.879Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "/workspace/plans/shopsnap/app/e2e/shopsnap.spec.ts",
+                            "line": 650,
+                            "column": 6
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "354a766ea08939f7251f-fffce348c529566b485e",
+              "file": "shopsnap.spec.ts",
+              "line": 698,
+              "column": 3
+            },
+            {
+              "title": "TC-G6-5 · P=200 + ปกติ 9 → 429 · Retry-After 120",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/workspace/plans/shopsnap/app/e2e/shopsnap.spec.ts",
+                        "line": 650,
+                        "column": 6
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7576,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T08:23:25.739Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "/workspace/plans/shopsnap/app/e2e/shopsnap.spec.ts",
+                            "line": 650,
+                            "column": 6
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "354a766ea08939f7251f-9a140556265f59bb53dc",
+              "file": "shopsnap.spec.ts",
+              "line": 705,
+              "column": 3
+            },
+            {
+              "title": "TC-G6-7 · P=200 + ด่วน 5 → 201",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/workspace/plans/shopsnap/app/e2e/shopsnap.spec.ts",
+                        "line": 650,
+                        "column": 6
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2829,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T08:23:33.321Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "/workspace/plans/shopsnap/app/e2e/shopsnap.spec.ts",
+                            "line": 650,
+                            "column": 6
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "354a766ea08939f7251f-2ed5142e3482506b191c",
+              "file": "shopsnap.spec.ts",
+              "line": 712,
+              "column": 3
+            },
+            {
+              "title": "TC-G6-8 · P=200 + ด่วนค้าง 5 + ปกติ 1 → 429 · Retry-After 60 (ด่วนไม่นับ)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/workspace/plans/shopsnap/app/e2e/shopsnap.spec.ts",
+                        "line": 650,
+                        "column": 6
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7458,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T08:23:36.155Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "/workspace/plans/shopsnap/app/e2e/shopsnap.spec.ts",
+                            "line": 650,
+                            "column": 6
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "354a766ea08939f7251f-87f03a02516e0b744d3f",
+              "file": "shopsnap.spec.ts",
+              "line": 720,
+              "column": 3
+            },
+            {
+              "title": "TC-G6-6 · P=190 + ปกติ 27 (217) → 429 · Retry-After 180",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/workspace/plans/shopsnap/app/e2e/shopsnap.spec.ts",
+                        "line": 650,
+                        "column": 6
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 9798,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T08:23:43.623Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "/workspace/plans/shopsnap/app/e2e/shopsnap.spec.ts",
+                            "line": 650,
+                            "column": 6
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "354a766ea08939f7251f-84d7755a9876f0e4c5b7",
+              "file": "shopsnap.spec.ts",
+              "line": 726,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "G8 · การแก้ผล",
+          "file": "shopsnap.spec.ts",
+          "line": 737,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-G8-1 · เหตุผล 9 code point หลัง trim → override-error",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 12159,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T08:23:53.542Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "354a766ea08939f7251f-88537e256843ec3605d9",
+              "file": "shopsnap.spec.ts",
+              "line": 754,
+              "column": 5
+            },
+            {
+              "title": "TC-G8-4 · เหตุผล 9 code point หลัง trim → override-error",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 12086,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T08:24:05.721Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "354a766ea08939f7251f-89bdebf06770cd40b2d0",
+              "file": "shopsnap.spec.ts",
+              "line": 754,
+              "column": 5
+            },
+            {
+              "title": "TC-G8-2 · เหตุผล 10 code point → รับ · WARN (original OK)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7562,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T08:24:17.814Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "354a766ea08939f7251f-7424127bd51a6f570e89",
+              "file": "shopsnap.spec.ts",
+              "line": 769,
+              "column": 5
+            },
+            {
+              "title": "TC-G8-3 · เหตุผล 11 code point → รับ · WARN (original OK)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7606,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T08:24:25.386Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "354a766ea08939f7251f-29f979750f3a83a786fc",
+              "file": "shopsnap.spec.ts",
+              "line": 769,
+              "column": 5
+            },
+            {
+              "title": "TC-G8-5 · staff1 / admin1 ไม่เห็น override-open · POST override → 403",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 11191,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T08:24:33.000Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "354a766ea08939f7251f-4372a318b1aaa13c7293",
+              "file": "shopsnap.spec.ts",
+              "line": 781,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "G9 · G10 · อัตราปกติและสีแดง",
+          "file": "shopsnap.spec.ts",
+          "line": 802,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-G9-1 · {\"INVALID\":2,\"ERROR\":1} → ok-rate NA · none",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 9623,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T08:24:44.197Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "354a766ea08939f7251f-1b9eccddf4526a7deea0",
+              "file": "shopsnap.spec.ts",
+              "line": 840,
+              "column": 5
+            },
+            {
+              "title": "TC-G9-2 · {\"OK\":7,\"WARN\":2,\"ALERT\":1,\"INVALID\":2,\"ERROR\":1} → ok-rate 70.0 · red",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 9577,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T08:24:53.903Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "354a766ea08939f7251f-ece93056086a5820e259",
+              "file": "shopsnap.spec.ts",
+              "line": 840,
+              "column": 5
+            },
+            {
+              "title": "TC-G9-3 · {\"OK\":2,\"WARN\":1} → ok-rate 66.7 · red",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7302,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T08:25:03.491Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "354a766ea08939f7251f-57352307de0b9284c225",
+              "file": "shopsnap.spec.ts",
+              "line": 840,
+              "column": 5
+            },
+            {
+              "title": "TC-G9-4 · {\"OK\":1,\"WARN\":15} → ok-rate 6.3 · red",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7540,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T08:25:10.800Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "354a766ea08939f7251f-edca8800d4ccb85f888b",
+              "file": "shopsnap.spec.ts",
+              "line": 840,
+              "column": 5
+            },
+            {
+              "title": "TC-G10-1 · {\"OK\":125,\"WARN\":42} → ok-rate 74.9 · red",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 11129,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T08:25:18.345Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "354a766ea08939f7251f-9769215dbd26d7aac6aa",
+              "file": "shopsnap.spec.ts",
+              "line": 840,
+              "column": 5
+            },
+            {
+              "title": "TC-G10-2 · {\"OK\":3,\"WARN\":1} → ok-rate 75.0 · none",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7605,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T08:25:29.481Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "354a766ea08939f7251f-1330ee1163c71cf05ae1",
+              "file": "shopsnap.spec.ts",
+              "line": 840,
+              "column": 5
+            },
+            {
+              "title": "TC-G10-3 · {\"OK\":127,\"WARN\":42} → ok-rate 75.1 · none",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 13171,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T08:25:37.096Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "354a766ea08939f7251f-4a3abd09b23ad2c8926c",
+              "file": "shopsnap.spec.ts",
+              "line": 840,
+              "column": 5
+            },
+            {
+              "title": "TC-G9-5 · TC-G10-2 แล้ว reviewer1 แก้ OK 1 รายการเป็น WARN → 50.0 · red",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 8374,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T08:25:50.274Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "354a766ea08939f7251f-a38b97c7874d3d832845",
+              "file": "shopsnap.spec.ts",
+              "line": 848,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "G11 · CSV",
+          "file": "shopsnap.spec.ts",
+          "line": 863,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-G11-1 · หลัง TC-G9-2 ใน U1 (U2 ไม่มีรายการ) → CSV ตรงทุกบรรทัด",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 9453,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T08:25:58.656Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "354a766ea08939f7251f-e663816421dceb9e2236",
+              "file": "shopsnap.spec.ts",
+              "line": 866,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "G12 · สิทธิ์",
+          "file": "shopsnap.spec.ts",
+          "line": 892,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-G12-1 · staff2 เปิด /results หลัง staff1 ส่ง 3 รูป → ไม่มีแถว U1",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5308,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T08:26:08.207Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "354a766ea08939f7251f-5d799654c65b43cdd157",
+              "file": "shopsnap.spec.ts",
+              "line": 906,
+              "column": 3
+            },
+            {
+              "title": "TC-G12-2 · reviewer1 เปิด /results → เห็นทั้ง U1 และ U2",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2540,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T08:26:22.710Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "354a766ea08939f7251f-793f8b6ac486be9154f5",
+              "file": "shopsnap.spec.ts",
+              "line": 914,
+              "column": 3
+            },
+            {
+              "title": "TC-G12-3 · admin1 · /submit · POST /api/batches · POST override · /report → 403 หรือ /login",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 8390,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T08:26:25.256Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "354a766ea08939f7251f-ac0d92510602656ab33e",
+              "file": "shopsnap.spec.ts",
+              "line": 921,
+              "column": 3
+            },
+            {
+              "title": "TC-G12-4 · staff1 · /telemetry · /report → 403 หรือ /login",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2537,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T08:26:33.651Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "354a766ea08939f7251f-de88d639f8c636b23d64",
+              "file": "shopsnap.spec.ts",
+              "line": 939,
+              "column": 3
+            },
+            {
+              "title": "TC-G12-5 · ยังไม่เข้าสู่ระบบ · /results → /login · GET /api/items → 401",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2133,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T08:26:36.194Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "354a766ea08939f7251f-554a98c727e20118c0d1",
+              "file": "shopsnap.spec.ts",
+              "line": 945,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "ส่วน 5 · NGINX จำลองและ Failover",
+          "file": "shopsnap.spec.ts",
+          "line": 955,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-NGX-1 · 30 รูป → upstream-row 2 แถว data-count > 0 · ล็อกมี 2 upstream + ป้าย",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/workspace/plans/shopsnap/app/e2e/shopsnap.spec.ts",
+                        "line": 955,
+                        "column": 6
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7601,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T08:26:38.333Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "/workspace/plans/shopsnap/app/e2e/shopsnap.spec.ts",
+                            "line": 955,
+                            "column": 6
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "354a766ea08939f7251f-dab2a8dfe5a551fb4586",
+              "file": "shopsnap.spec.ts",
+              "line": 961,
+              "column": 3
+            },
+            {
+              "title": "TC-NGX-4 · data-request-id ตรงกับคอลัมน์แรกในล็อก 1 : 1",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/workspace/plans/shopsnap/app/e2e/shopsnap.spec.ts",
+                        "line": 955,
+                        "column": 6
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1808,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T08:26:45.997Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "/workspace/plans/shopsnap/app/e2e/shopsnap.spec.ts",
+                            "line": 955,
+                            "column": 6
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "354a766ea08939f7251f-ee0008953103fa9d2d04",
+              "file": "shopsnap.spec.ts",
+              "line": 986,
+              "column": 3
+            },
+            {
+              "title": "TC-NGX-3 · POST ไป nginx:8080 โดยไม่ใส่ Authorization → 401",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/workspace/plans/shopsnap/app/e2e/shopsnap.spec.ts",
+                        "line": 955,
+                        "column": 6
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2071,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T08:26:47.810Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "/workspace/plans/shopsnap/app/e2e/shopsnap.spec.ts",
+                            "line": 955,
+                            "column": 6
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "354a766ea08939f7251f-178bbfcb11bc5a93e3dc",
+              "file": "shopsnap.spec.ts",
+              "line": 996,
+              "column": 3
+            },
+            {
+              "title": "TC-NGX-5 · stream: true ผ่าน NGINX → chunk ทยอยมา · จบด้วย [DONE] · มี usage.completion_tokens",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/workspace/plans/shopsnap/app/e2e/shopsnap.spec.ts",
+                        "line": 955,
+                        "column": 6
+                      }
+                    },
+                    {
+                      "type": "stream",
+                      "description": "{\"status\":200,\"ctype\":\"text/event-stream; charset=utf-8\",\"reads\":2,\"spanMs\":1,\"events\":4,\"last\":\"[DONE]\"}"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2289,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T08:26:49.885Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "/workspace/plans/shopsnap/app/e2e/shopsnap.spec.ts",
+                            "line": 955,
+                            "column": 6
+                          }
+                        },
+                        {
+                          "type": "stream",
+                          "description": "{\"status\":200,\"ctype\":\"text/event-stream; charset=utf-8\",\"reads\":2,\"spanMs\":1,\"events\":4,\"last\":\"[DONE]\"}"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "354a766ea08939f7251f-27721062fd45988bcd2f",
+              "file": "shopsnap.spec.ts",
+              "line": 1010,
+              "column": 3
+            },
+            {
+              "title": "TC-NGX-2 · stop mock-ai-1 → รอ 10 วินาที → ส่ง 20 รูป → ครบไม่มี ERROR · mock-ai-1 down",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/workspace/plans/shopsnap/app/e2e/shopsnap.spec.ts",
+                        "line": 955,
+                        "column": 6
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 21310,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T08:26:52.178Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "/workspace/plans/shopsnap/app/e2e/shopsnap.spec.ts",
+                            "line": 955,
+                            "column": 6
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "354a766ea08939f7251f-b9a32d72e48cfd438092",
+              "file": "shopsnap.spec.ts",
+              "line": 1047,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "D2 · ความปลอดภัย · ข้อสังเกตจากการสำรวจ",
+          "file": "shopsnap.spec.ts",
+          "line": 1080,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-SEC-1 · cookie HttpOnly + SameSite=Lax · API ทดสอบไม่มี X-Test-Key → 403",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2394,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T08:27:13.491Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "354a766ea08939f7251f-cedf7e568d9b198ce794",
+              "file": "shopsnap.spec.ts",
+              "line": 1084,
+              "column": 3
+            },
+            {
+              "title": "TC-EXP-1 · fail2 ปนในลำดับ 4 : 1 → seq ไม่เปลี่ยนหลังลองซ้ำ · fail2 OK(3)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 9090,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T08:27:15.971Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "354a766ea08939f7251f-4e7d77cafc095751dc08",
+              "file": "shopsnap.spec.ts",
+              "line": 1099,
+              "column": 3
+            },
+            {
+              "title": "TC-EXP-2 · คิวปกติ 200 → ส่ง 1 รูปผ่าน /submit → submit-error บอกเวลาเท่ากับ Retry-After",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4524,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T08:27:25.068Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "354a766ea08939f7251f-8fdecaddfaf1c0db0a8d",
+              "file": "shopsnap.spec.ts",
+              "line": 1117,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "D2 · สคริปต์ AI และ Dashboard แบบไม่ใช้ GPU",
+          "file": "shopsnap.spec.ts",
+          "line": 1130,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-AI-1 · train.py --dry-run → train-log · val-log · train-config (seed · image_size)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4121,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T08:27:29.600Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "354a766ea08939f7251f-0482dadd8d57f897d385",
+              "file": "shopsnap.spec.ts",
+              "line": 1142,
+              "column": 3
+            },
+            {
+              "title": "TC-AI-2 · pytest ai/ → ผ่านทั้งหมด",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [
+                    {
+                      "type": "pytest",
+                      "description": "\u001b[32m\u001b[32m\u001b[1m209 passed\u001b[0m\u001b[32m in 2.91s\u001b[0m\u001b[0m"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7142,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T08:27:33.728Z",
+                      "annotations": [
+                        {
+                          "type": "pytest",
+                          "description": "\u001b[32m\u001b[32m\u001b[1m209 passed\u001b[0m\u001b[32m in 2.91s\u001b[0m\u001b[0m"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "354a766ea08939f7251f-ef584c77b4705d7e0277",
+              "file": "shopsnap.spec.ts",
+              "line": 1168,
+              "column": 3
+            },
+            {
+              "title": "TC-DASH-1 · feed.py --dry-run → หน้า 4 ช่อง · จุด train loss เพิ่มใน 10 วินาที · ไม่มี error ใน console",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5429,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T08:27:40.875Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "354a766ea08939f7251f-355a6d008725e84c6b4e",
+              "file": "shopsnap.spec.ts",
+              "line": 1180,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-17T08:18:46.546Z",
+    "duration": 539949.229,
+    "expected": 92,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

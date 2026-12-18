@@ -1,0 +1,202 @@
+{
+ "goal": "ShopSnap (ข้อ 4 แทร็ก B): เว็บ Next.js + PostgreSQL + Outbox/Dispatcher + NGINX least_conn + mock-ai 2 ตัว (OpenAI-compatible) ที่เปิดด้วย 3 คำสั่ง (cd hw/app · cp .env.example .env · docker compose up -d --build) และผ่านกติกา G1–G12 · R1–R4 ตาม ../docs/ (REQUIREMENTS · DESIGN · TEST-DATA) พร้อมสคริปต์ AI (เทรน LoRA ของ Qwen3-VL-2B · serve ด้วย vLLM · eval · loadgen) และ Live Training Dashboard สำหรับระยะ M/C",
+ "name": "shopsnap",
+ "blocks": [
+  {
+   "id": "B01",
+   "title": "โครงโปรเจกต์ + compose",
+   "size": "M",
+   "depends_on": [],
+   "skill": "cyolo",
+   "difficulty": 2,
+   "output": "docker-compose.yml",
+   "done": "docker-compose.yml มี service web db nginx mock-ai-0 mock-ai-1 · .env.example ครบตาม DESIGN 7 ส่วนที่ 1 · web/ เป็น Next.js 15 (App Router, TypeScript, standalone build) มี package.json (vitest + sharp) และ Dockerfile · GET /api/health ตอบ {\"status\":\"ok\"} เมื่อต่อ db ได้ · docker compose config --quiet ผ่าน",
+   "detail": "อ่าน ../docs/DESIGN.md ส่วน 1, 7 (ส่วนที่ 1) และ 8 ก่อน · สร้างโครงตาม DESIGN 8 (web/ nginx/ mock-ai/ dashboard/ logs/ ai/) · web ใช้ node:22-alpine, pg (node-postgres) ไม่ใช้ ORM · db = postgres:16-alpine มี healthcheck · web รัน migration ใน web/db/migrations/*.sql และ seed ตอนเริ่ม (ไฟล์ SQL บล็อก B03 เขียน) · nginx ไม่เปิดพอร์ตออก host · web เปิด 3430 · bind mount ./logs → /var/log/nginx-hw ของ nginx · ห้ามมีความลับจริงใน .env.example · nginx/api_key.conf.example เท่านั้น (api_key.conf สร้างจาก env ตอนเริ่ม container)"
+  },
+  {
+   "id": "B02",
+   "title": "rules.ts + answer.ts + unit test",
+   "size": "M",
+   "depends_on": [
+    "B01"
+   ],
+   "skill": "review",
+   "worker": "yolo",
+   "difficulty": 3,
+   "max_rounds": 3,
+   "output": "web/lib/rules.ts",
+   "done": "web/lib/rules.ts: statusOf · worst · validateBatch (G1 G2 G3) · exceedsPendingCap + retryAfter (G6) · validateOverride (G8) · rate10/okRateText/isRed (G9 G10) · ค่าคงที่ทั้งหมดอยู่ไฟล์นี้ไฟล์เดียวพร้อม BUG_MODE (ดู detail) · web/lib/answer.ts: toAnswer(raw) ตาม DESIGN 5.2 · unit test (vitest) ใน web/tests/ ครอบคลุมทุก TC-R* TC-PRI* TC-ANS* TC-MOCK* TC-G1..G3 TC-G6 TC-G8 TC-G9 TC-G10 ใน ../docs/TEST-DATA.md และผ่านทั้งหมดเมื่อ BUG_MODE=0",
+   "detail": "อ่าน ../docs/REQUIREMENTS.md ส่วน 2 · ../docs/DESIGN.md 5.2 และ 6.6 · conf_pct = min(100, floor(exp(Σ logprob ของ token ค่า category) × 100)) · desc_len นับ code point ของ description.trim() · ใช้จำนวนเต็มสำหรับ G9/G10 (rate10 = floor((2000*OK + D)/(2*D))) · นับความยาวเหตุผล G8 เป็น code point หลัง trim · ห้ามมีคำใบ้บั๊กในข้อความ error · BUG_MODE (อ่านเฉพาะในไฟล์นี้): const MODE = process.env.BUG_MODE?.trim()==='1' ? 1 : 0 · R1_OK_MIN = 80 + MODE · R1_WARN_MIN = 50 · R2_MIN_LEN = 20 · R2_MAX_LEN = 200 · R4_MIN_SIDE = 50 + MODE · QUEUE_CAP = 200 - MODE · RETRY_AFTER_BASE = 200 · MAX_URGENT_BATCH = 5 · MAX_URGENT_STREAK = 4 · ห้ามเขียนคอมเมนต์อธิบายว่าเป็นบั๊ก · unit test รันที่ BUG_MODE=0"
+  },
+  {
+   "id": "B03",
+   "title": "schema + migration + seed",
+   "size": "M",
+   "depends_on": [
+    "B01"
+   ],
+   "skill": "yolo",
+   "difficulty": 3,
+   "output": "web/db/migrations/001_init.sql",
+   "done": "ตาราง users batches items(recv_no bigserial · width height category gender colour conf_pct desc_len description raw) attempts overrides dispatch_state(id=1) ตาม ER ใน DESIGN 2 · ดัชนีตาม DESIGN 2 · ฟังก์ชัน plpgsql pick_next(max_streak int) ตาม DESIGN 6.3 · web/db/seed.ts สร้าง 4 บัญชี (staff1 staff2 reviewer1 admin1 รหัส Hw-test-pass แบบ hash) เมื่อ AI_MODE=mock · web/lib/db.ts (pool + withTx)",
+   "detail": "อ่าน ../docs/DESIGN.md ส่วน 2, 6.2, 6.3 และ 7 ส่วนที่ 2 · pick_next ต้อง lock dispatch_state ก่อน · ด่วนก่อนถ้า urgent_streak < max_streak · streak ครบและมีปกติรอ → ปกติ · ไม่มีปกติ → ด่วนต่อ · seq = COALESCE(seq, MAX(seq)+1) · FOR UPDATE SKIP LOCKED · ORDER BY recv_no · คืนค่าว่างเมื่อ paused · migration รันซ้ำได้ · password hash ใช้ node:crypto scrypt"
+  },
+  {
+   "id": "B04",
+   "title": "mock-ai + NGINX จำลอง",
+   "size": "M",
+   "depends_on": [
+    "B01"
+   ],
+   "skill": "cyolo",
+   "difficulty": 2,
+   "output": "mock-ai/server.py",
+   "done": "mock-ai (FastAPI + Dockerfile) ตอบ POST /v1/chat/completions ตาม DESIGN 5 และ 7 ส่วนที่ 3 ทั้ง stream:false และ stream:true (SSE + usage) · regex ^k([ACFP])_f(\\d+)_d(\\d+) จาก X-Item-Name · ค่าเกิน (f>100 · d>2000) หรือชื่ออื่น → kA_f90_d100 · description = ShopSnapMockItem ต่อซ้ำตัดยาว d code point · logprobs 3 token โดย token ค่าหมวด = ln((f+0.5)/100) (0 เมื่อ f=100) · poison · fail2 ด้วย X-Attempt · MOCK_DELAY_MS · nginx/nginx.mock.conf: zone + least_conn + max_fails=1 fail_timeout=30s + proxy_next_upstream error timeout non_idempotent + proxy_buffering off + log_format hw + 401 เมื่อ Authorization ไม่ตรง + header X-Request-Id/X-Upstream · mock-ai/test_server.py (pytest) ตรวจว่า conf_pct ที่คำนวณกลับได้ = f ทุกค่า 0–100",
+   "detail": "อ่าน ../docs/DESIGN.md ส่วน 5 และ 7 ส่วนที่ 3 · log_format: '$request_id|$msec|$upstream_addr|$upstream_response_time|$request_time|$status|$request_method|$uri|${STUDENT_TAG}' (ใช้ envsubst template ของ image nginx:1.27) · access_log ไป /var/log/nginx-hw/nginx_access.log · error_log ไป /var/log/nginx-hw/nginx_error.log"
+  },
+  {
+   "id": "B05",
+   "title": "auth + RBAC + layout",
+   "size": "M",
+   "depends_on": [
+    "B03"
+   ],
+   "skill": "cyolo",
+   "difficulty": 2,
+   "output": "web/lib/auth.ts",
+   "done": "/login + /api/auth/login|logout|me · cookie HttpOnly SameSite=Lax · middleware/requireRole ตาม G12 (ยังไม่เข้าสู่ระบบ → /login หรือ 401 · บทบาทไม่ถึง → 403) · layout ทุกหน้ามี build-stamp (STUDENT_TAG · AI_MODE · short commit · UTC · VAST_INSTANCE_ID) · หลังล็อกอินพาไปหน้าตามบทบาท",
+   "detail": "อ่าน ../docs/DESIGN.md 7 ส่วนที่ 2 และ 4 และตาราง API ของเว็บ · data-testid: login-username login-password login-submit login-error build-stamp · session เก็บในตาราง sessions หรือ cookie ที่ลงนามด้วย SESSION_SECRET (สุ่มตอนเริ่มถ้าไม่ตั้ง) · header แสดง /logo.png ถ้ามีไฟล์ (บล็อก B10 อาจไม่สำเร็จ ห้ามทำให้ build พัง)"
+  },
+  {
+   "id": "B06",
+   "title": "ส่งชุด + Outbox + ขนาดภาพ (G1 G2 G3 G6)",
+   "size": "L",
+   "depends_on": [
+    "B02",
+    "B03",
+    "B05"
+   ],
+   "skill": "yolo",
+   "difficulty": 3,
+   "output": "web/app/api/batches/route.ts",
+   "done": "POST /api/batches ตรวจ G1 G2 (magic bytes + เพดานไบต์ตาม REQUIREMENTS) G3 G6 ในธุรกรรมเดียวใต้ lock dispatch_state · 429 + Retry-After · web/lib/image.ts อ่าน width/height จริงของไฟล์ (R4) และฟังก์ชันขยายด้านยาวเป็น IMAGE_SIZE ด้วย sharp (bicubic) สำหรับ Dispatcher · INSERT ตามลำดับไฟล์ · หน้า /submit (submit-files submit-urgent submit-send submit-error) ไม่ hardcode เพดาน",
+   "detail": "อ่าน ../docs/DESIGN.md 5.1 6.1 6.2 และ 7 ส่วนที่ 4 · ../docs/TEST-DATA.md G1 G2 G3 G6 R4 · ใช้ validateBatch exceedsPendingCap retryAfter จาก lib/rules.ts เท่านั้น · เก็บไฟล์ใน volume /data/uploads · IMAGE_SIZE อ่านจาก env (ค่าเริ่มต้นตาม .env.example)"
+  },
+  {
+   "id": "B07",
+   "title": "Dispatcher + Test API (G4 G5)",
+   "size": "L",
+   "depends_on": [
+    "B02",
+    "B03",
+    "B04"
+   ],
+   "skill": "review",
+   "worker": "yolo",
+   "difficulty": 4,
+   "max_rounds": 3,
+   "output": "web/lib/dispatcher.ts",
+   "done": "worker DISPATCH_CONCURRENCY ตัวเรียก pick_next(MAX_URGENT_STREAK) · สร้าง body ตาม DESIGN 5.1 (model=AI_MODEL · ภาพขยายผ่าน lib/image.ts · temperature 0 · max_tokens 160 · logprobs true · top_logprobs 1 · stream false) · ลองซ้ำ ≤3 ครั้งในตัวเอง (ไม่สำเร็จเมื่อเกิน 60 s · X-Attempt · X-Item-Name) · บันทึก attempts ทุกครั้ง (แตก X-Upstream 'a, b' → แถว a http_status NULL) · คิดสถานะด้วย toAnswer + statusOf · สแกน PROCESSING ค้าง >200 s ตอนเริ่มและทุก 30 s · POST /api/test/reset และ /api/test/dispatcher ตรวจ ENABLE_TEST_API + X-Test-Key · unit test ด้วย upstream ปลอมครอบคลุม TC-G4-* TC-G5-*",
+   "detail": "อ่าน ../docs/DESIGN.md 3, 5, 6.3 6.4 6.5 และ 7 ส่วนที่ 3 · เริ่ม dispatcher ใน instrumentation.ts ของ Next.js (ครั้งเดียวต่อ process) · ใช้ fetch + AbortController ที่ 60,001 ms · request_id และ upstream อ่านจาก header ของ NGINX ห้ามสร้างเอง · system prompt อ่านจากไฟล์ PROMPT_FILE ถ้ามี ไม่มีให้ใช้ค่าเริ่มต้นที่ขอ JSON 4 ช่อง"
+  },
+  {
+   "id": "B08",
+   "title": "/results + override (G8)",
+   "size": "M",
+   "depends_on": [
+    "B02",
+    "B05"
+   ],
+   "skill": "cyolo",
+   "difficulty": 2,
+   "output": "web/app/results/page.tsx",
+   "done": "/results แสดงทุกแถวที่มีสิทธิ์หน้าเดียว ใหม่อยู่บน รีเฟรชทุก 2 s · result-row มี data-* 9 ตัวตาม DESIGN 7 ส่วนที่ 4 และแสดง category gender colour conf_pct description · GET /api/items เลือกเฉพาะคอลัมน์ที่แสดง (ไม่ดึง raw file_path) · override-open เฉพาะ reviewer · กล่อง override-status override-reason override-submit override-error · POST /api/items/{id}/override ตรวจ G8 และ append overrides",
+   "detail": "อ่าน ../docs/DESIGN.md 7 ส่วนที่ 4 และตาราง API · ../docs/TEST-DATA.md G8 G12 · data-seq ว่างเมื่อยังไม่ถูกหยิบ · data-urgent เป็น true/false"
+  },
+  {
+   "id": "B09",
+   "title": "/report + CSV + /telemetry",
+   "size": "M",
+   "depends_on": [
+    "B02",
+    "B03",
+    "B05"
+   ],
+   "skill": "yolo",
+   "difficulty": 2,
+   "output": "web/app/report/page.tsx",
+   "done": "/report (report-date input type=date ค่าเริ่มต้นวันนี้ Asia/Bangkok · report-row ต่อ U1 U2 พร้อม data-* · report-export-csv) และ GET /api/report + /api/report.csv ตาม G11 ใช้สถานะหลังแก้ · /telemetry + GET /api/telemetry (telemetry-pending · upstream-row data-upstream data-state data-count ตาม DESIGN 6.5) เฉพาะ admin1",
+   "detail": "อ่าน ../docs/DESIGN.md 6.5 และ 7 ส่วนที่ 4 · ../docs/TEST-DATA.md G9 G10 G11 · ใช้ rate10 okRateText isRed จาก lib/rules.ts · วันที่ของรายการ = (created_at AT TIME ZONE 'Asia/Bangkok')::date"
+  },
+  {
+   "id": "B10",
+   "title": "โลโก้ ShopSnap",
+   "size": "S",
+   "depends_on": [],
+   "skill": "image",
+   "difficulty": 1,
+   "output": "web/public/logo.png",
+   "done": "PNG โลโก้แบนราบ รูปป้ายราคาสินค้ากับกรอบกล้อง พื้นโปร่ง ใช้บน header ได้",
+   "detail": "ไม่มีตัวอักษรในภาพ"
+  },
+  {
+   "id": "B11",
+   "title": "fixtures + Playwright E2E",
+   "size": "L",
+   "depends_on": [
+    "B01"
+   ],
+   "skill": "yolo",
+   "difficulty": 3,
+   "output": "e2e/shopsnap.spec.ts",
+   "done": "e2e/fixtures/make_fixtures.py สร้างไฟล์ทุกตัวใน ../docs/TEST-DATA.md (60×80 · R4 ขนาด 49/50/51 · ไฟล์ขนาดตรงไบต์ตามเพดาน G2 และไฟล์ปลอม) · e2e/shopsnap.spec.ts ทดสอบผ่านหน้าเว็บจริงครบ TC ใน TEST-DATA (R1–R4 G1–G12 NGX) โดยใช้ data-testid เท่านั้น · playwright.config.ts baseURL http://127.0.0.1:3430",
+   "detail": "อ่าน ../docs/TEST-DATA.md ทั้งไฟล์ และ ../docs/DESIGN.md 7 · ใช้ /api/test/reset ก่อนทุก describe และ /api/test/dispatcher กับ G4 G6 · รอสถานะสุดท้ายด้วย expect.poll · ไม่ต้องรันกับเว็บจริงในบล็อกนี้ (บล็อก B14 รัน)"
+  },
+  {
+   "id": "B12",
+   "title": "ai/train (LoRA) + Live Dashboard",
+   "size": "L",
+   "depends_on": [
+    "B01"
+   ],
+   "skill": "yolo",
+   "difficulty": 4,
+   "output": "ai/train/train.py",
+   "done": "ai/train/prepare_data.py (ashraq/fashion-product-images-small · train = แถว 1,000–8,999 · validation = แถว 9,000–9,999 · ไม่แตะแถวอื่น · split.json labels.json DATA-CARD.md) · ai/train/prompt.py (prompt.md) · ai/train/train.py (LoRA บน Qwen/Qwen3-VL-2B-Instruct เฉพาะ language_model q/k/v/o/gate/up/down · SEED · หยุดเมื่อครบงบเวลา ≤ 60 นาที · train-log.csv ทุก step · val-log.csv ตามรอบ · train-config.json รวม image_size lora_rank · ขยายภาพแบบเดียวกับ lib/image.ts · บันทึก adapter ที่ vLLM โหลดได้) · dashboard/ หน้า 1280×720 4 ช่อง + capture.mjs จับภาพทุก 20 s เบลออีเมล ยอดเงิน API key · ทุกสคริปต์มี --help และ --dry-run ที่ไม่ต้องใช้ GPU",
+   "detail": "อ่าน ../docs/PROBLEM.md · ../docs/REQUIREMENTS.md FR และ NFR ที่เกี่ยวกับเทรน · ../docs/DESIGN.md 5.1 และบล็อก vLLM/LoRA · ห้ามใช้ชุดวัดผลลับในทุกขั้น · SEED และ tag อ่านจาก env · มี --steps 1 สำหรับซ้อมโหลด adapter ใน vLLM"
+  },
+  {
+   "id": "B13",
+   "title": "ai/serve + eval + loadgen",
+   "size": "L",
+   "depends_on": [
+    "B02"
+   ],
+   "skill": "cyolo",
+   "difficulty": 3,
+   "output": "ai/serve/cluster.sh",
+   "done": "ai/serve/cluster.sh เปิด vLLM 8001 (GPU0) 8002 (GPU1) ด้วย --enable-lora --lora-modules trained=<path> --max-lora-rank และโหมด c1 c2 c3 stop-gpu 1 · nginx/nginx_c1.conf nginx_c2.conf nginx.gpu.conf ตาม DESIGN 5.4 · ai/eval/answer.py (ผลตรงกับ toAnswer ของ answer.ts บนชุดตัวอย่าง TC-ANS*) metrics.py (acc_mean) run_eval.py (--set hidden|val · --model baseline|trained · ผ่าน NGINX 127.0.0.1:8080 ตาม ORDER · 4 คำขอพร้อมกัน · ไม่ส่งซ้ำ) · ai/loadgen/loadgen.py (stream + include_usage · capacity · failover) summarize.py (summary.json) · pytest ผ่านโดยไม่ต้องมี GPU",
+   "detail": "อ่าน ../docs/DESIGN.md 5 และ ../docs/PROBLEM.md · schema ของ predictions.jsonl และ loadgen_raw.jsonl ตาม README ของโจทย์กลางที่ ../spec/README-central.md · request_id และ x_upstream เก็บจาก header ของ NGINX · ขยายภาพด้วย Pillow ให้ได้ขนาดเท่า lib/image.ts"
+  },
+  {
+   "id": "B14",
+   "title": "รวม + ทดสอบ 3 คำสั่ง",
+   "size": "M",
+   "depends_on": [
+    "B06",
+    "B07",
+    "B08",
+    "B09",
+    "B11",
+    "B12",
+    "B13"
+   ],
+   "skill": "yolo",
+   "difficulty": 3,
+   "exclusive": true,
+   "output": "TEST-RESULT.md",
+   "done": "cp .env.example .env && docker compose up -d --build แล้ว /api/health ตอบ 200 ภายใน 600 s · npm test (vitest) ผ่าน · pytest ของ mock-ai และ ai ผ่าน · Playwright e2e ผ่านทุกข้อเมื่อ BUG_MODE=0 · TEST-RESULT.md บันทึกคำสั่ง ผล และจำนวนที่ผ่าน/ไม่ผ่าน",
+   "detail": "แก้ไฟล์ของบล็อกอื่นได้เพื่อให้รวมกันทำงาน · ห้ามแก้ค่าที่กำหนดใน ../docs/ · ถ้าข้อใดยังไม่ผ่านให้เขียนสาเหตุใน TEST-RESULT.md · เขียน TEST-RESULT.md ทันทีที่ได้ผลแต่ละส่วน อย่ารอให้ e2e จบ"
+  }
+ ]
+}

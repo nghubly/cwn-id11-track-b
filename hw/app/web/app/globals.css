@@ -1,0 +1,11 @@
+body { font-family: system-ui, sans-serif; margin: 0; color: #1f2328; background: #fafafa; }
+.nav { display: flex; gap: 1rem; align-items: center; padding: .6rem 1rem; background: #24292f; color: #fff; }
+.nav a { color: #cde; } .nav .spacer { flex: 1; }
+.content { padding: 1rem; max-width: 1200px; margin: 0 auto; }
+.build-stamp { font-size: .8rem; color: #57606a; padding: .5rem 1rem; border-top: 1px solid #ddd; }
+table { border-collapse: collapse; width: 100%; } th, td { border: 1px solid #ddd; padding: .3rem .5rem; text-align: left; font-size: .9rem; }
+[data-alert="red"] td { color: #b00020; font-weight: 600; }
+.error { color: #b00020; } .ok { color: #116329; }
+[role="dialog"] { position: fixed; inset: 0; background: rgba(0,0,0,.35); display: flex; align-items: center; justify-content: center; }
+[role="dialog"] form { background: #fff; padding: 1rem; border-radius: 6px; display: grid; gap: .5rem; min-width: 320px; }
+.status-OK { color: #116329; } .status-WARN { color: #9a6700; } .status-ALERT, .status-ERROR { color: #b00020; } .status-INVALID { color: #6e7781; }
