@@ -1,0 +1,10 @@
+# ไฟล์ข้อความใช้ LF เสมอ (สคริปต์ .sh ต้องรันบนเครื่อง Linux ที่เช่า · Windows ที่ตั้ง core.autocrlf=true จะไม่แปลงเป็น CRLF)
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.mp4 binary
+*.pt binary
+*.gz binary
+*.zip binary
