@@ -65,7 +65,7 @@ Options (env var in brackets):
   --max-cycles N      stop after N cycles (0 = forever)                             default 0
   --headed            show the browser window
   --login             open a visible browser on --vast-url, wait until you close it, exit
-  --dry-run           no GPU / Vast.ai / SSH: starts "python3 feed.py --dry-run" on a free port and a
+  --dry-run           no GPU / Vast.ai / SSH: starts "python3 feed.py --dry-run" (python on Windows · [PYTHON]) on a free port and a
                       local fake Vast.ai page with a fake e-mail, balance and API key, runs --dry-run-cycles
                       cycles, checks that every secret got an overlay, "uploads" by local copy and checks
                       that panel 1 shows the image; prints the scp/ssh commands a real run would use.
@@ -558,7 +558,7 @@ async function modeDryRun(pw, o) {
   }
   const port = await freePort();
   const feedPy = path.join(HERE, "feed.py");
-  const py = process.env.PYTHON || "python3";
+  const py = process.env.PYTHON || (process.platform === "win32" ? "python" : "python3");
   const feed = spawn(py, [feedPy, "--dry-run", "--port", String(port)], { stdio: ["ignore", "ignore", "pipe"] });
   let feedErr = "", vastTarget = null;
   const ready = new Promise((resolve, reject) => {

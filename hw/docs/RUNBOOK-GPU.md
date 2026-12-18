@@ -44,15 +44,15 @@
 3. Fine-grained token `hw-evidence-11b` · 7 วัน · เฉพาะ repo นี้ · Contents: Read and write → เก็บนอก repo (**ห้าม commit**)
 4. ล็อกอิน Vast.ai ใน profile ของ capture.mjs (อยู่นอก repo: `~/.shopsnap-capture/profile` · ห้ามคัดลอกขึ้นเครื่องเช่า)
    ```powershell
-   cd hw/app/dashboard; npm i -D playwright; npx playwright install chromium
+   cd hw/app/e2e; npm ci; npx playwright install chromium; pip install imageio-ffmpeg   # dashboard ใช้ Playwright ของ e2e
+   cd ../dashboard
    node capture.mjs --login          # ล็อกอินในหน้าต่างที่เปิด แล้วปิดหน้าต่าง
    node capture.mjs --dry-run        # ต้องจบด้วย [dry-run] OK · timelapse frames train_0001..
    node backcheck.mjs --dry-run      # ต้องจบด้วย [dry-run] OK (ข้อมูลลับเบลอครบทุกจุดตรวจ · ยอดของ instance อ่านได้)
-   cd ../e2e; npm i; pip install imageio-ffmpeg     # gpu-scenes.mjs ใช้ Playwright ของ e2e + ffmpeg สำหรับ GIF
    ```
 5. เติมเงิน Vast.ai · เลือก offer 2 GPU (ดู `dph_total` + ค่า disk) · สุ่ม `AI_API_KEY` ใหม่สำหรับวันนั้น (เช่น `openssl rand -hex 24`)
 6. เตรียมไฟล์บนเครื่องเรา: `t0_kit/recorder.py` (ตรวจ sha256) · `t0_kit/hidden_eval/hidden_eval_p04_shopsnap.zip` · แอปพลิเคชันใน `hw/app/`
-7. แตกชุดลับไว้**นอก repo** สำหรับฉาก C1: `Expand-Archive <t0_kit>\hidden_eval\hidden_eval_p04_shopsnap.zip -DestinationPath $HOME\hw-hidden` → `$HOME\hw-hidden\hidden_eval`
+7. แตกชุดลับไว้**นอก repo** สำหรับฉาก C1: `Expand-Archive <t0_kit>\hidden_eval\hidden_eval_p04_shopsnap.zip -DestinationPath $HOME\hw-hidden-b` (แยกจากแทร็ก A ที่ใช้ `hw-hidden-a`) → `$HOME\hw-hidden-b\hidden_eval`
 
 ## 1 · เปิดเครื่อง + recorder (ขั้นที่ 2)
 
@@ -160,7 +160,7 @@ docker compose up -d --build
 
 ```powershell
 cd hw/app/e2e
-node gpu-scenes.mjs e2e --hidden $HOME\hw-hidden\hidden_eval --ssh root@<host> --ssh-port <port>
+node gpu-scenes.mjs e2e --hidden $HOME\hw-hidden-b\hidden_eval --ssh root@<host> --ssh-port <port>
 ```
 
 สคริปต์หา 10 รายการแรกของ `ORDER` (`sha256("26wzgy4vof17:" + id)` เหมือน `run_eval.py`) · `staff1` ส่งเป็นชุดเดียวผ่าน `/submit` → `/results` จนครบสถานะสุดท้าย → `admin1` เปิด `/telemetry` ที่ 2 กลุ่ม `up` → `evidence/gif/gpu-e2e.gif`
