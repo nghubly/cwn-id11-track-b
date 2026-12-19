@@ -55,9 +55,12 @@ Options (env var in brackets):
   --remote PATH       vast.jpg path on the GPU machine          [CAPTURE_REMOTE]    default hw/dashboard/vast.jpg (relative to remote ~)
   --phase NAME        train | eval: name dashboard frames <phase>_0001.jpg, … (numbering continues
                       after the highest one already in --out) and upload each one  [CAPTURE_PHASE]
+                      Frames are taken only while ~/hw/PHASE (feed /api/state) equals NAME: start
+                      this any time before the phase, it waits; it exits once PHASE moves on (K15)
   --frames-remote DIR timelapse folder on the GPU machine       [CAPTURE_FRAMES_REMOTE]
                                                                 default evidence/evidence/live/timelapse/frames
-  --quality N         JPEG quality 1-100 (lowered per frame until it is <= 150 KB)  default 70
+  --quality N         JPEG quality 1-100 (lowered per frame until it is <= 85 KB, so ~330 frames
+                      stay under the README total of 30 MB; per-frame cap 150 KB)  default 70
   --blur PX           blur radius of the overlays                                   default 10
   --no-vast           skip the Vast.ai page (dashboard frames only)
   --no-dashboard      skip the dashboard frame (Vast.ai upload only)
@@ -353,6 +356,21 @@ function saveFrame(o, kind, buf, ts) {
 
 // ------------------------------------------------------------------ timelapse frames (central README step 4)
 const FRAME_MAX_BYTES = 150 * 1024;
+// README also caps ALL frames at 30 MB: ≤ 150 train (50 min) + ≤ 180 eval (60 min) frames → aim for 85 KB each (≤ 28 MB)
+const FRAME_TARGET_BYTES = 85 * 1024;
+const FRAMES_TOTAL_MAX = 30 * 1024 * 1024;
+/** bytes of every train_/eval_ frame already in --out (the local copies of what was uploaded) */
+function framesTotal(o) {
+  return fs.readdirSync(o.out).filter((f) => /^(train|eval)_\d{4}\.jpg$/.test(f))
+    .reduce((s, f) => s + fs.statSync(path.join(o.out, f)).size, 0);
+}
+/** phase written in ~/hw/PHASE on the GPU machine, read through feed.py /api/state (null = unreachable) */
+async function remotePhase(o) {
+  try {
+    const r = await fetch(new URL("api/state", o.dashboard), { signal: AbortSignal.timeout(3000) });
+    return r.ok ? String((await r.json()).phase ?? "").trim() || null : null;
+  } catch { return null; }
+}
 /** next <phase>_NNNN number: continues after the highest frame already in --out (restart-safe) */
 function nextFrameNo(o) {
   const re = new RegExp("^" + o.phase + "_(\\d{4})\\.jpg$");
@@ -360,12 +378,12 @@ function nextFrameNo(o) {
   for (const f of fs.readdirSync(o.out)) { const m = re.exec(f); if (m) max = Math.max(max, Number(m[1])); }
   return max + 1;
 }
-/** JPEG at --quality, lowered in steps of 10 (not below 30) until <= 150 KB */
+/** JPEG at --quality, lowered in steps of 10 (not below 30) until <= FRAME_TARGET_BYTES (README cap 150 KB per frame) */
 async function shotUnderCap(p, quality) {
   let q = quality, buf;
   for (;;) {
     buf = await p.screenshot({ type: "jpeg", quality: q, animations: "disabled", caret: "hide" });
-    if (buf.length <= FRAME_MAX_BYTES || q <= 30) return { buf, q };
+    if (buf.length <= FRAME_TARGET_BYTES || q <= 30) return { buf, q };
     q -= 10;
   }
 }
@@ -417,12 +435,23 @@ async function cycle(o, ctx, pages, n) {
       } else if (n % 90 === 0) {
         await p.reload({ waitUntil: "load", timeout: 20000 });
       }
+      const phaseNow = o.phase ? remotePhase(o) : null;   // fetched while the page settles, not after
       await p.waitForFunction(() => !/…/.test(document.getElementById("feed-text")?.textContent || "…"), null, { timeout: 8000 }).catch(() => {});
       const red = await redactPage(p, o);
       const { buf, q } = await shotUnderCap(p, o.quality);
       await p.evaluate(() => document.getElementById("__shopsnap_redact__")?.remove()).catch(() => {});
       let file = saveFrame(o, "dash", buf, ts), up = "";
+      // K15: a timelapse frame must lie inside its phase → name/upload it only while ~/hw/PHASE says so;
+      // wait before the phase starts, stop once it has moved on (an unreachable feed keeps the current state)
+      let timelapse = Boolean(o.phase);
       if (o.phase) {
+        const ph = await phaseNow;
+        if (ph === o.phase) o.phaseSeen = true;
+        else if (o.phaseSeen && ph) { timelapse = false; res.phaseOver = ph; }
+        else if (!o.phaseSeen) { timelapse = false; res.phaseWait = ph || "feed unreachable"; }
+      }
+      if (timelapse) {
+        if (framesTotal(o) + buf.length > FRAMES_TOTAL_MAX) { res.ok = false; log(`warning: timelapse frames pass the README total of 30 MB`); }
         const name = `${o.phase}_${String(nextFrameNo(o)).padStart(4, "0")}.jpg`;
         file = path.join(o.out, name);
         fs.writeFileSync(file, buf);
@@ -459,6 +488,8 @@ async function loop(o, ctx) {
     const r = await cycle(o, ctx, pages, n);
     if (r.vast) log(`vast  ${r.vast}`);
     if (r.dash) log(`dash  ${r.dash}`);
+    if (r.phaseWait) log(`waiting for PHASE=${o.phase} on the GPU machine (now: ${r.phaseWait}) - no timelapse frame yet`);
+    if (r.phaseOver) { log(`PHASE moved on to "${r.phaseOver}" - ${o.phase} timelapse done`); break; }
     if (!r.ok) failures++;
     n++;
     if (max && n >= max) break;

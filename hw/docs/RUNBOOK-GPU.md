@@ -99,7 +99,7 @@ nohup python3 ~/hw/app/dashboard/feed.py > ~/feed.log 2>&1 &      # dashboard 12
 nvidia-smi                         # GPU ว่างทั้ง 2 ใบก่อนเทรน (ไม่มี VLLM::EngineCore ค้าง)
 ```
 
-เครื่องเรา: เปิด tunnel ค้างไว้ทั้งวัน แล้วเริ่มจับภาพ timelapse ก่อนสั่ง train
+เครื่องเรา: เปิด tunnel ค้างไว้ทั้งวัน แล้วเปิด capture ไว้ก่อนสั่ง train
 
 ```powershell
 ssh -N -L 8765:127.0.0.1:8765 -L 18080:127.0.0.1:8080 -p <port> root@<host>
@@ -107,27 +107,30 @@ cd hw/app/dashboard
 node capture.mjs --phase train --ssh root@<host> --ssh-port <port>
 ```
 
-ตรวจภาพแรก (`~/.shopsnap-capture/frames/latest-vast.jpg` · `train_0001.jpg`): อีเมล ยอดเงิน และ API key เบลอครบ · ช่อง 1 ของ dashboard เห็นหน้า Vast.ai
+capture ส่ง `vast.jpg` ขึ้นช่อง 1 ทุก 20 วินาทีทันที แต่**ยังไม่จับภาพ timelapse** จนกว่า `~/hw/PHASE` จะเป็น `train` (อ่านผ่าน feed `/api/state` · K15 ภาพทุกภาพต้องอยู่ในช่วง) และหยุดเองเมื่อ PHASE เปลี่ยนไป · ภาพละ ≤ 85 KB เพื่อให้ภาพทั้งหมดรวม ≤ 30 MB
+
+ตรวจภาพแรก (`~/.shopsnap-capture/frames/latest-vast.jpg` ตอนนี้ · `train_0001.jpg` หลังขั้นที่ 3 เริ่ม): อีเมล ยอดเงิน และ API key เบลอครบ · ช่อง 1 ของ dashboard เห็นหน้า Vast.ai
 
 ## 3 · train (M2 · ≤ 60 นาที)
 
 ```bash
 echo train > ~/hw/PHASE
-cd ~/hw/app/ai/train && python3 train.py 2>&1 | tee ~/train.out     # งบเวลา 50 นาที (สูงสุด 60) นับจากเปลี่ยน PHASE
+cd ~/hw/app/ai/train && python3 train.py 2>&1 | tee ~/train.out; echo eval > ~/hw/PHASE   # งบ 50 นาที (สูงสุด 60) · ปิดช่วง train ทันทีที่จบ (K5)
 ls -la ~/hw/results/train/ ~/hw/results/train/weights/                # adapter/ · weights/adapter.tar.gz · model-card.json · curves.png
 python3 train.py --check-adapter ~/hw/results/train/adapter
 ```
 
-หลังเทรนจบ: หยุด `capture.mjs` (Ctrl+C) · `adapter.tar.gz` ต้องอยู่ใน `results/train/weights/` ก่อน teardown (K5)
+ต้องพิมพ์ `train.py ...; echo eval > ~/hw/PHASE` เป็นบรรทัดเดียว เพื่อให้ช่วง `train` จบพร้อมการเทรนแม้เราจะสั่งขั้นต่อไปช้า · `capture.mjs --phase train` เห็น PHASE เปลี่ยนแล้วหยุดเอง · `adapter.tar.gz` ต้องอยู่ใน `results/train/weights/` ก่อน teardown (K5)
 
 ## 4 · eval (M3 · C2 · ≤ 60 นาที)
+
+เครื่องเรา (PHASE เป็น `eval` แล้วจากขั้นที่ 3 จึงเริ่มจับภาพทันที):
 
 ```powershell
 node capture.mjs --phase eval --ssh root@<host> --ssh-port <port>
 ```
 
 ```bash
-echo eval > ~/hw/PHASE
 bash ~/hw/app/ai/serve/cluster.sh c3                               # vLLM 2 ตัว + NGINX nginx.gpu.conf
 # รอจนทั้ง 2 upstream โหลด adapter แล้ว (ประมาณ 1–3 นาที)
 for p in 8001 8002; do until curl -sf 127.0.0.1:$p/v1/models | grep -q '"trained"'; do sleep 5; done; echo "GPU port $p ready"; done
@@ -218,7 +221,7 @@ python3 ~/hw/app/ai/loadgen/summarize.py --print                    # summary.js
 grep -n "8002" ~/hw/results/serving/nginx_error.log | head -3       # connect() failed ภายใน 10 วินาทีหลังหยุด
 ```
 
-ฉากไม่ผ่าน: อัดใหม่ได้ด้วย `bash ~/hw/app/ai/serve/cluster.sh c3` แล้วรันสคริปต์อีกครั้ง (loadgen เขียน `failover_timeline.json` ทับ · ใช้รอบสุดท้ายในรายงาน)
+ฉากไม่ผ่าน: อัดใหม่ได้ด้วย `bash ~/hw/app/ai/serve/cluster.sh c3` แล้วรันสคริปต์อีกครั้ง · README ให้ `hw_checker` ใช้**รอบแรก**: รอบแรกเป็นเจ้าของ `failover_timeline.json` และ `summary.json` เสมอ ส่วนรอบซ้ำเขียน `failover_timeline.rerun-<t0>.json` แยก ไม่ทับ (ใช้แค่อัด GIF ใหม่)
 
 ## 8 · teardown (ขั้นที่ 4 ข้อ 5 · ขั้นที่ 7)
 
@@ -255,8 +258,11 @@ kill $(cat ~/recorder.pid); tail -f ~/recorder.log                  # รอ "ex
 |---|---|---|---|
 | R-1 ✅ | `/telemetry` ขึ้น `down` ช้าใน `gpu-failover.gif` | เดิม `stop-gpu` ส่ง SIGTERM แล้วรอ drain ≤ 10 วินาที และฆ่าแค่ process หลัก (`EngineCore` ค้างถือหน่วยความจำ GPU) → ขัดกับ README "หยุด process ทั้งหมดของกลุ่ม GPU 1 ที่วินาทีที่ 30 ±2" และ "หน่วยความจำ GPU 1 ลดลงภายใน 15 วินาที" · ถ้าเว็บไม่มีคำขอค้างบน GPU 1 ตอนหยุด หน้าเว็บต้องรอกติกาเงียบ 30 วินาที (ขึ้น `down` ราววินาทีที่ 60) | แก้แล้ว: `kill-gpu` ฆ่าทั้ง process group ทันที (loadgen ใช้เป็นค่าเริ่มต้น · unit test `ai/tests/test_cluster.py`) · `gpu-scenes.mjs failover` ให้เว็บมีคำขอค้างบน GPU 1 เสมอ → `down` ทันทีด้วยกติกา "คำขอล่าสุดล้มเหลว" · กติกา 30 วินาทีคงไว้ตาม README (ข้อกำหนด `upstream-row`) · ซ้อมกับระบบจำลอง: `down` ที่วินาทีที่ 32.3 |
 | R-2 ✅ | สคริปต์อัดฉาก GPU และวิดีโอย้อนตรวจ | — | `e2e/gpu-scenes.mjs` (3 ฉาก · ตรวจเนื้อหาในภาพ · ตัดช่วงเวลา) · `dashboard/backcheck.mjs` (เบลอแบบไม่หลุดเฟรม · ยอดของ instance อ่านได้) · ซ้อมผ่านทั้งหมด |
-| R-3 | repo ต้องมีบน GitHub ก่อนเปิด recorder | ขัดกับแผน push ครั้งเดียวตอนจบ | ผู้สอบตัดสินใจในขั้น 0 |
+| R-3 ✅ | repo ต้องมีบน GitHub ก่อนเปิด recorder | ขัดกับแผน push ครั้งเดียวตอนจบ | สร้างและ push แล้ว 2026-12-18 (`nghubly/cwn-id11-track-b` · `evidence-live`) |
 | R-4 | vLLM ใช้ context เต็มของโมเดลถ้าไม่จำกัด | เปิดไม่ขึ้นบนการ์ด 24 GB | `cluster.sh` ตั้ง `--max-model-len 4096` แล้ว (ปรับด้วย `MAX_MODEL_LEN` · ส่ง flag เพิ่มด้วย `VLLM_EXTRA_ARGS`) |
 | R-5 | `VLLM::EngineCore` ค้างหลังปิด vLLM | GPU ไม่ว่างตอนเปลี่ยนแบบ | `cluster.sh` หยุดทั้ง process group แล้ว (R-1) · ยังตรวจ `nvidia-smi` ระหว่างแบบ · `pkill -f EngineCore` ถ้ายังค้าง |
-| R-6 | เวลา: ช่วง `eval` รวมเวลาเปิด vLLM 2 ตัว | เกิน 60 นาทีได้ถ้า val ช้า | เปิด `cluster.sh c3` ทันทีหลัง `echo eval` และเริ่ม val ทันทีที่ทั้ง 2 พอร์ตพร้อม (ไม่เปิดก่อนในช่วง `train` เพราะจะยืดช่วง train ที่จำกัด 60 นาที) · งานในช่วงนี้: val 2,000 คำขอ + ชุดลับ 400 คำขอ ที่ 4 คำขอพร้อมกัน |
+| R-6 | เวลา: ช่วง `eval` รวมเวลาเปิด vLLM 2 ตัว | เกิน 60 นาทีได้ถ้า val ช้า | `echo eval` เกิดเองทันทีที่ `train.py` จบ (ขั้นที่ 3) จึงต้องเปิด `cluster.sh c3` ต่อทันที และเริ่ม val ทันทีที่ทั้ง 2 พอร์ตพร้อม (ไม่เปิดก่อนในช่วง `train` เพราะจะยืดช่วง train ที่จำกัด 60 นาที) · งานในช่วงนี้: val 2,000 คำขอ + ชุดลับ 400 คำขอ ที่ 4 คำขอพร้อมกัน |
 | R-7 ✅ | สลับ c1 → c2 → c3 แล้ว NGINX ยังใช้ conf เดิม | `nginx -s reload -c <ไฟล์ใหม่>` ให้ master อ่านไฟล์ที่ใช้ตอนเปิดซ้ำ · ผล c1/c2 จะวัดผ่าน conf ผิดแบบ | `cluster.sh` ปิด master เดิม (QUIT · รอจนออกจริง · zombie นับว่าตาย) แล้วเปิดด้วย conf ของแบบนั้น · ซ้อมกับ NGINX จริง c3 → c1 → c2 → c3 ได้ master ตามไฟล์ทุกครั้ง ≤ 1 วินาที |
+| R-8 ✅ | ภาพ timelapse อยู่นอกช่วง (K15) · ช่วง `train` ยาวเกินเพราะสั่งขั้นต่อไปช้า (K5) | เดิมเริ่ม capture ก่อน `echo train` และ PHASE ค้างเป็น train จนพิมพ์ `echo eval` | `capture.mjs --phase` อ่าน PHASE จาก feed `/api/state` ทุกรอบ: รอก่อนเริ่ม · หยุดเองเมื่อเปลี่ยน · `train.py ...; echo eval` บรรทัดเดียว |
+| R-9 ✅ | ภาพ timelapse รวมเกิน 30 MB | คุมแค่ 150 KB ต่อภาพ · ~330 ภาพ × 150 KB = 48 MB | ลด quality ทีละ 10 จนภาพละ ≤ 85 KB (≤ 28 MB) · เตือนเมื่อรวมเกิน 30 MB |
+| R-10 ✅ | อัด failover ซ้ำแล้ว `failover_timeline.json` เป็นของรอบหลัง แต่ `hw_checker` ใช้รอบแรก | K11 · summary ไม่ตรงกัน | รอบแรกเป็นเจ้าของ `failover_timeline.json` เสมอ · รอบซ้ำเขียน `.rerun-<t0>.json` |

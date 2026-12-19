@@ -186,6 +186,21 @@ def test_summarize_end_to_end():
     assert s["slo"]["ttft_p95_ms_max"] == 2000.0 and s["slo"]["speed_p5_tps_min"] == 15.0
 
 
+def test_failover_rerun_never_replaces_the_first_run(tmp_path):
+    """README: hw_checker uses the first run → run 1 keeps failover_timeline.json and the summary."""
+    from loadgen import timeline_out
+    main = tmp_path / "failover_timeline.json"
+    assert timeline_out(main, T0) == main
+    main.write_text("{}", encoding="utf-8")
+    again = timeline_out(main, T0 + 600)
+    assert again != main and again.name.startswith("failover_timeline.rerun-") and again.suffix == ".json"
+    first = [req(T0 + i, config="failover", n=4, level_start=T0, user=i % 4) for i in range(80)]
+    rerun = [req(T0 + 600 + i, config="failover", n=4, run=2, level_start=T0 + 600, error="http_502", status=502)
+             for i in range(40, 80)]                                       # the re-run fails late
+    timeline = {"t0_utc": iso_ms(T0), "stop_utc": iso_ms(T0 + 30.1), "n_users": 4, "run": 1}
+    assert S.summarize(first + rerun, timeline)["failover"]["pass"] is True
+
+
 def test_parse_iso():
     assert S.parse_iso("2026-12-20T08:15:30.123Z") == pytest.approx(1797754530.123)
     assert S.parse_iso(None) is None

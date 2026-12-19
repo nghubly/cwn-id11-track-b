@@ -67,8 +67,8 @@
 | รายการ | สถานะ | แผน |
 |---|---|---|
 | ระยะ M (M1–M4) · C (C1–C5) · E1 ค่าใช้จ่าย · teardown | ยังไม่ได้รัน (ต้องเช่าเครื่อง) | [docs/RUNBOOK-GPU.md](docs/RUNBOOK-GPU.md) ส่วน 0–8 · สคริปต์ทุกตัวซ้อมแบบไม่มี GPU ผ่านแล้ว (TC-AI-1 · TC-AI-2 · TC-DASH-1 · `capture.mjs` · `backcheck.mjs` · `gpu-scenes.mjs` 3 ฉาก) |
-| GitHub repo + branch `evidence-live` | ยังไม่สร้าง | ต้องมีก่อนเช่าเครื่อง (recorder push ระหว่างรัน) · RUNBOOK ข้อเสี่ยง R-3 |
-| ชื่อ · รหัสพนักงานใน `submission.json` และ README | ยังไม่เติม | ผู้สอบเติมเอง |
+| GitHub repo + branch `evidence-live` | ✅ สร้างและ push แล้ว (2026-12-18) | [github.com/nghubly/cwn-id11-track-b](https://github.com/nghubly/cwn-id11-track-b) · `evidence-live` มี `evidence/live/TAG` |
+| ชื่อ · รหัสพนักงานใน `submission.json` และ README | ✅ เติมแล้ว | README.md · submission.json |
 
 ไม่มี Test Case ที่ไม่ผ่านค้างในรอบสุดท้าย
 

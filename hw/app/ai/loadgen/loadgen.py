@@ -366,6 +366,14 @@ async def capacity_mode(a, runner: Runner, existing: list[dict]) -> int:
     return 0
 
 
+def timeline_out(path: Path, t0: float) -> Path:
+    """README: hw_checker uses the FIRST run → the first failover owns failover_timeline.json; a re-run
+    (e.g. to record the GIF again) goes to failover_timeline.rerun-<t0>.json and never overwrites it."""
+    if not path.exists():
+        return path
+    return path.with_name(f"{path.stem}.rerun-{time.strftime('%Y%m%dT%H%M%SZ', time.gmtime(t0))}{path.suffix}")
+
+
 async def failover_mode(a, runner: Runner, existing: list[dict], n_users: int, timeline_path: Path) -> int:
     run = S.next_run(existing, "failover", n_users)
     t0 = round_ms(time.time())
@@ -390,12 +398,14 @@ async def failover_mode(a, runner: Runner, existing: list[dict], n_users: int, t
         await asyncio.sleep(max(0.0, t0 + a.duration - time.time()))
         timeline["restart_utc"] = iso_ms(round_ms(time.time()))
         timeline["restart_cmd_rc"] = await run_cmd(a.restart_cmd)
+    timeline["run"] = run
     timeline_path.parent.mkdir(parents=True, exist_ok=True)
-    timeline_path.write_text(json.dumps(timeline, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    out = timeline_out(timeline_path, t0)
+    out.write_text(json.dumps(timeline, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     st = S.failover_stats(recs, t0, S.parse_iso(timeline["stop_utc"]), n_users)
     print(f"[loadgen] failover errors 0-30/30-40/40-90 = {st['errors_0_30']}/{st['errors_30_40']}/{st['errors_40_90']} "
           f"stream_broken = {st['stream_broken_0_30']}/{st['stream_broken_30_40']}/{st['stream_broken_40_90']} "
-          f"pass={st['pass']} · wrote {timeline_path}", flush=True)
+          f"pass={st['pass']} · wrote {out}", flush=True)
     return 0
 
 
