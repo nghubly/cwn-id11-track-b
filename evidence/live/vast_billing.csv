@@ -1,0 +1,8 @@
+﻿"type","description","timestamp","quantity","rate","amount","instance_id","source"
+"charge","Instance 67094352 upload charge","1797811200","0.287","0.004","0.001","67094352","67094352"
+"charge","Instance 67094352 download charge","1797811200","1.290","0.003","0.003","67094352","67094352"
+"charge","Instance 67094352 storage charge: hours * $/hr","1797811200","2.247","0.0222","0.05","67094352","67094352"
+"charge","Instance 67094352 GPU  charge:    hours * $/hr","1797811200","2.226","0.4933","1.098","67094352","67094352"
+"charge","Instance 67116166 download charge","1797811200","8.509","0.013","0.111","67116166","67116166"
+"charge","Instance 67116166 storage charge: hours * $/hr","1797811200","3.263","0.0556","0.181","67116166","67116166"
+"charge","Instance 67116166 GPU  charge:    hours * $/hr","1797811200","3.050","0.3200","0.976","67116166","67116166"
