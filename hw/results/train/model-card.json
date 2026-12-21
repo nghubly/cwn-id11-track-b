@@ -1,0 +1,15 @@
+{
+  "tag": "hw-11b-26wzgy",
+  "base_model": "Qwen/Qwen3-VL-2B-Instruct",
+  "train_seconds": 2692.3,
+  "best_epoch": 2.0,
+  "best_step": 1000,
+  "val_metric": 87.7,
+  "files": [
+    {
+      "name": "adapter.tar.gz",
+      "sha256": "58a50ffcec4c9962047c09ed071407532d6bf1ee65c1cadcced75b1434e208e5",
+      "bytes": 64529212
+    }
+  ]
+}

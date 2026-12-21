@@ -284,8 +284,8 @@ log_format hw '$request_id|$msec|$upstream_addr|$upstream_response_time|$request
 upstream vlm {
     zone vlm 256k;                  # ให้ทุก worker นับ connection ร่วมกัน least_conn จึงกระจายถูก
     least_conn;
-    server 127.0.0.1:8001 max_fails=1 fail_timeout=30s;   # GPU 0
-    server 127.0.0.1:8002 max_fails=1 fail_timeout=30s;   # GPU 1
+    server 127.0.0.1:8001 max_fails=3 fail_timeout=10s;   # GPU 0
+    server 127.0.0.1:8002 max_fails=3 fail_timeout=10s;   # GPU 1
     keepalive 512;
 }
 # location /v1/: ตรวจ Authorization ด้วย map → 401 · proxy_buffering off · proxy_read_timeout 65s

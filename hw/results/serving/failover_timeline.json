@@ -1,0 +1,15 @@
+{
+  "tag": "hw-11b-26wzgy",
+  "t0_utc": "2026-12-21T14:05:33.184Z",
+  "stop_utc": "2026-12-21T14:06:03.184Z",
+  "restart_utc": null,
+  "stopped_upstreams": [
+    "127.0.0.1:8002"
+  ],
+  "n_users": 64,
+  "stop_cmd": "bash /root/hw/app/ai/serve/cluster.sh kill-gpu 1",
+  "restart_cmd": null,
+  "stop_cmd_rc": 0,
+  "stop_cmd_done_utc": "2026-12-21T14:06:03.239Z",
+  "run": 1
+}

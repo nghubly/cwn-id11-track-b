@@ -64,3 +64,17 @@
 | R-7 | "แก้ไขแทร็ก A ในส่วนที่ขาดและข้อเสี่ยงที่สามารถแก้ไขได้" (2026-12-17) · ระหว่างซ้อมแทร็ก A พบว่า `nginx -s reload -c` ไม่เปลี่ยนไฟล์ conf → แก้ `ai/serve/cluster.sh` ให้ปิด master เดิมแล้วเปิดใหม่ · ซ้อมกับ NGINX จริงผ่าน · pytest ai/ 211 ผ่าน | `docs/RUNBOOK-GPU.md` R-7 |
 
 หยุดที่โควตา Claude 70% เมื่อ 2026-12-16 16:41 ตามคำสั่ง แล้วทำต่อ 2026-12-17 เมื่อผู้สอบสั่ง "ทำต่อได้เลย" (โควตา session 3%) · ผล D4 รอบสุดท้าย 91/91 TC · D5 จับได้ 3/3
+
+## วันเช่าเครื่อง · ระยะ M · C · E (2026-12-21)
+
+| ขั้น | คำสั่งของผู้สอบ | สิ่งที่ AI ทำ · ผล |
+|---|---|---|
+| เตรียม | "ตรวจสอบความพร้อมของเครื่องสำหรับการทำข้อ B" | ตรวจ login Vast ของ capture (เบลอครบ) · ค้นเครื่อง 2 GPU ≥ 24 GB ที่ CUDA ≥ 12.8 (vLLM) และไม่อยู่ในจีน (Hugging Face) · เครื่องแรก (A10 × 2) ถูกเช่าไปก่อน จึงเสนอ 2 ตัวเลือก |
+| เช่า | "63241931 (3090 ญี่ปุ่น)" | `vastai create instance` → `67116166` · image `pytorch/pytorch:2.8.0-cuda12.8-cudnn9-runtime` · disk 60 GB · ป้าย `hw-11b-26wzgy` · ส่งโค้ด · `recorder.py` (sha ตรง) · ชุดลับ · ผู้สอบสร้าง `AI_API_KEY` และใส่ token เองแล้วรัน `start_b.sh` |
+| setup (M1) | "ทำต่อ" | แก้ 3 จุดระหว่างทาง: `brotli` 1.1 ทำให้ดาวน์โหลดจาก HF ล้ม → อัปเกรด ≥ 1.2 · Triton ต้องใช้ gcc → `build-essential` · batch 8 OOM บน 24 GB → micro-batch 4 × `grad_accum` 4 · แก้ `capture.mjs` ไม่ใช้ ssh ControlMaster บน Windows · ซ้อม `--steps 1` และ `--check-adapter` ผ่าน |
+| train (M2) | "ประเมินอีกทีตอน train เสร็จ ว่าเครดิตจะยังทำจบถึง failover + teardown" · "บอกฉันเป็นระยะด้วยนะ" (ทุก 15 นาที) | 1,000 step · 44.9 นาที · val_metric 87.7 · tunnel หลุดกลางทางทำให้ timelapse ภาพที่ 14–44 ค้าง → เปลี่ยนเป็น tunnel ต่อใหม่อัตโนมัติ · ผู้สอบเลือก "ใช้ผลรอบนี้" แทนเทรนใหม่ (เกินเพดาน 60 นาที + adapter เปลี่ยน) |
+| eval (M3) | "ทำต่อเลย" (หลังประเมินเครดิต $1.15 พอ) | val 74.5 → 87.7 · ชุดลับ 200 / 200 ทั้ง 2 โมเดล · error 0 |
+| serve (C1) | ผู้สอบรัน `set-key-b.ps1` ใส่คีย์ลง `.env` เอง (ตรวจ sha ตรงกับเครื่องเช่า) | build เว็บ (DNS กระตุก 2 รอบ) · `gpu-scenes.mjs e2e` 10 / 10 ทั้ง 2 GPU |
+| load · failover (C3 · C4) | "โอเครทำต่อ" | c1 4 · c2 128 · c3 128 · GIF load (ต้องสร้าง fixture ด้วย `make_fixtures.py` ก่อน) · failover รอบแรกไม่ผ่าน: error ใน [40, 90) = 121,239 จาก `max_fails=1` → แก้ conf ใน repo · ไม่รันซ้ำเพราะ README ใช้รอบแรก |
+| teardown · E | "ลบเครื่องเลย" · "ดูแล้วไม่หลุด" | timelapse mp4 · recorder `final_push=ok` · คืนไฟล์ adapter ที่ถูก gzip โดยไม่ตั้งใจ (sha ตรง heartbeat) · ผลทุกไฟล์ตรง heartbeat · ลบเครื่อง 14:29Z · `vast_backcheck.mp4` (50.5 วินาที) ผู้สอบดูก่อน push |
+| รายงาน | "ทำต่อ" | E2E · SERVING · COMPARE (ดูภาพชุดลับเองนอก repo · ลง 3 `id` ที่มั่นใจ) · DELIVERY · PROMPTS |

@@ -14,7 +14,7 @@ import http from "node:http";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { expand, insideGitRepo, loadPlaywright, REDACT_FN } from "./capture.mjs";
+import { expand, HIDE_COOKIE_BANNER_JS, insideGitRepo, loadPlaywright, REDACT_FN } from "./capture.mjs";
 
 const VIEW = { width: 1280, height: 720 };
 const MAX_BYTES = 10 * 1024 * 1024;
@@ -113,6 +113,7 @@ function installGuard(redact, opts) {
 async function settle(page, ms = 2500) {
   await page.waitForLoadState("networkidle", { timeout: 15_000 }).catch(() => {});
   await sleep(ms);
+  await page.evaluate(HIDE_COOKIE_BANNER_JS).catch(() => {});   // no consent given: the box is only hidden
   await page.evaluate(() => window.__bcUnveil?.());
 }
 
@@ -122,7 +123,13 @@ async function highlightRow(page, needles) {
     if (await loc.count().catch(() => 0)) {
       await loc.scrollIntoViewIfNeeded().catch(() => {});
       await loc.evaluate((el) => {
-        const row = el.closest("tr,[role=row],li,.row") || el;
+        // a div grid has no <tr>: climb to the full-width line (one row high) so the amount cell is inside it
+        let row = el.closest("tr,[role=row],li,.row");
+        if (!row) {
+          row = el;
+          while (row.parentElement && row.getBoundingClientRect().width < innerWidth * 0.6 &&
+                 row.parentElement.getBoundingClientRect().height < 90) row = row.parentElement;
+        }
         row.setAttribute("data-redact-keep", "");   // its amount stays readable (README: start · end · amount)
         row.style.outline = "3px solid #e8a000";
         row.style.outlineOffset = "2px";

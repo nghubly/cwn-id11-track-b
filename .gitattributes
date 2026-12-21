@@ -8,3 +8,4 @@
 *.pt binary
 *.gz binary
 *.zip binary
+hw/results/** -text

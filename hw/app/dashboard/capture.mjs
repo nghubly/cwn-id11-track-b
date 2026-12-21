@@ -278,8 +278,21 @@ export const REDACT_FN = ({ blur, extraSelectors }) => {
   return rects.length;
 };
 
+// Hide (not answer) the Vast.ai cookie-consent box: no consent is given, it is only taken out of the picture
+// (it covers the instance row: label · GPUs · uptime · $/hr). Same as track A dashboard/vast-redact.mjs.
+export const HIDE_COOKIE_BANNER_JS = () => {
+  for (const el of document.querySelectorAll('[class*="osano-cm-window"], [class*="osano-cm-dialog"]')) el.style.display = 'none';
+  for (const el of document.querySelectorAll('body *')) {
+    if (el.children.length || !/this website utilizes technologies such as cookies/i.test(el.textContent || '')) continue;
+    let box = el;   // climb to the fixed/sticky box that holds the text
+    while (box.parentElement && !['fixed', 'sticky'].includes(getComputedStyle(box).position)) box = box.parentElement;
+    if (box !== document.body && box !== document.documentElement) box.style.display = 'none';
+  }
+};
+
 export async function redactPage(page, opts) {
   let n = 0;
+  await page.evaluate(HIDE_COOKIE_BANNER_JS).catch(() => {});
   for (const f of page.frames()) {
     try { n += await f.evaluate(REDACT_FN, { blur: opts.blur, extraSelectors: opts.extraSelectors || [] }); }
     catch (e) { if (f === page.mainFrame()) throw e; }
@@ -302,8 +315,9 @@ function run(cmd, args, timeoutMs = 30000) {
 }
 function sshBase(o) {
   const cm = path.join(os.tmpdir(), "shopsnap-capture-cm-%C");
-  const a = ["-o", "BatchMode=yes", "-o", "ConnectTimeout=10", "-o", "ServerAliveInterval=10",
-    "-o", "ControlMaster=auto", "-o", `ControlPath=${cm}`, "-o", "ControlPersist=120"];
+  const a = ["-o", "BatchMode=yes", "-o", "ConnectTimeout=10", "-o", "ServerAliveInterval=10"];
+  // Windows OpenSSH has no ControlMaster (unix sockets): every connection then fails with "Read from remote host"
+  if (process.platform !== "win32") a.push("-o", "ControlMaster=auto", "-o", `ControlPath=${cm}`, "-o", "ControlPersist=120");
   if (o.sshKey) a.push("-i", o.sshKey);
   return a;
 }

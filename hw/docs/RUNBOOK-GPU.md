@@ -75,8 +75,8 @@ chmod 600 ~/hw/env.sh && source ~/hw/env.sh
 export GH_EVIDENCE_TOKEN=github_pat_...      # เฉพาะ shell นี้ · ไม่เขียนลงไฟล์
 git clone --branch evidence-live --single-branch https://x-access-token:${GH_EVIDENCE_TOKEN}@github.com/nghubly/cwn-id11-track-b.git ~/evidence
 mkdir -p ~/hw/results ~/hw/dashboard ~/evidence/evidence/live/timelapse/frames && echo setup > ~/hw/PHASE
-nohup python3 recorder.py --nonce "$NONCE" --examinee 11b --repo ~/evidence --watch ~/hw/results --phase-file ~/hw/PHASE > ~/recorder.log 2>&1 &
-echo $! > ~/recorder.pid
+nohup python3 recorder.py --nonce "$NONCE" --examinee 11b --repo ~/evidence --watch ~/hw/results --phase-file ~/hw/PHASE > ~/recorder.log 2>&1 < /dev/null &
+echo $! > ~/recorder.pid      # ห้ามเขียนเป็น `cd ~ && nohup ... &` (ได้ pid ของ subshell · kill ตอน teardown ไม่โดน recorder)
 mv ~/vast_instance_start.json ~/evidence/evidence/live/
 python3 -c "import torch;print(torch.cuda.is_available(), torch.cuda.device_count())"    # ต้องได้ True 2
 ```
@@ -86,23 +86,24 @@ python3 -c "import torch;print(torch.cuda.is_available(), torch.cuda.device_coun
 ## 2 · setup (M1)
 
 ```bash
-apt-get update && apt-get install -y nginx ffmpeg unzip
-pip install vllm peft accelerate datasets pillow    # vllm ดึง transformers 5 มาด้วย (train.py ใช้ warmup_steps แล้ว)
+apt-get update && apt-get install -y nginx ffmpeg unzip build-essential   # build-essential: Triton คอมไพล์ kernel ด้วย gcc (image แบบ runtime ไม่มี)
+pip install vllm peft accelerate datasets pillow "brotli>=1.2"   # brotli 1.1 ทำให้ดาวน์โหลดจาก HF ล้ม (process() takes no keyword arguments)
 nginx -v && vllm --version
 cd ~/hw/app/ai/train
 python3 prepare_data.py            # split.json · labels.json · DATA-CARD.md (8,000 + 1,000)
 python3 prompt.py                  # prompt.md · system_prompt.txt
-python3 train.py --steps 1         # ซ้อมโหลด adapter (→ ~/hw/work/train/rehearsal-steps1/ นอก results)
+python3 train.py --steps 1 --batch-size 4 --grad-accum 4   # ซ้อม (→ ~/hw/work/train/rehearsal-steps1/ นอก results · ล้มกลางทางให้ลบโฟลเดอร์นี้ก่อนรันซ้ำ)
 python3 train.py --check-adapter ~/hw/work/train/rehearsal-steps1/adapter
 printf 'map $http_authorization $api_key_valid { default 0; "Bearer %s" 1; }\n' "$AI_API_KEY" > ~/hw/app/nginx/api_key.conf
-nohup python3 ~/hw/app/dashboard/feed.py > ~/feed.log 2>&1 &      # dashboard 127.0.0.1:8765
+nohup python3 ~/hw/app/dashboard/feed.py > ~/feed.log 2>&1 < /dev/null &      # dashboard 127.0.0.1:8765
 nvidia-smi                         # GPU ว่างทั้ง 2 ใบก่อนเทรน (ไม่มี VLLM::EngineCore ค้าง)
 ```
 
 เครื่องเรา: เปิด tunnel ค้างไว้ทั้งวัน แล้วเปิด capture ไว้ก่อนสั่ง train
 
 ```powershell
-ssh -N -L 8765:127.0.0.1:8765 -L 18080:127.0.0.1:8080 -p <port> root@<host>
+# วนต่อใหม่อัตโนมัติ: tunnel แบบครั้งเดียวหลุดจากเน็ตกระตุก (2026-12-21 · timelapse ค้าง 30 ภาพ)
+while ($true) { ssh -N -o ServerAliveInterval=15 -o ServerAliveCountMax=3 -o ExitOnForwardFailure=yes -L 8765:127.0.0.1:8765 -L 18080:127.0.0.1:8080 -p <port> root@<host>; Start-Sleep 3 }
 cd hw/app/dashboard
 node capture.mjs --phase train --ssh root@<host> --ssh-port <port>
 ```
@@ -115,7 +116,7 @@ capture ส่ง `vast.jpg` ขึ้นช่อง 1 ทุก 20 วิน�
 
 ```bash
 echo train > ~/hw/PHASE
-cd ~/hw/app/ai/train && python3 train.py 2>&1 | tee ~/train.out; echo eval > ~/hw/PHASE   # งบ 50 นาที (สูงสุด 60) · ปิดช่วง train ทันทีที่จบ (K5)
+cd ~/hw/app/ai/train && python3 train.py --batch-size 4 --grad-accum 4 2>&1 | tee ~/train.out; echo eval > ~/hw/PHASE   # งบ 50 นาที (สูงสุด 60) · ปิดช่วง train ทันทีที่จบ (K5)
 ls -la ~/hw/results/train/ ~/hw/results/train/weights/                # adapter/ · weights/adapter.tar.gz · model-card.json · curves.png
 python3 train.py --check-adapter ~/hw/results/train/adapter
 ```
@@ -190,7 +191,8 @@ python3 loadgen/summarize.py --print
 ทันทีที่ loadgen ของ **c3** เริ่ม (ขั้นแรก ๆ ที่ผู้ใช้น้อย ระบบยังเหลือที่ว่างมาก งานของเว็บจึงไม่ทำให้ขั้นนั้นตก SLO) รันบนเครื่องเรา:
 
 ```powershell
-cd hw/app/e2e; node gpu-scenes.mjs load       # เว็บส่งชุด 30 รูปต่อเนื่อง 10 วินาที แล้วอัด /telemetry 20 วินาที → gpu-load.gif
+cd hw/app/e2e; python fixtures/make_fixtures.py   # ครั้งแรกเท่านั้น: สร้าง fixtures/files (gitignore) ไม่งั้น load ล้ม ENOENT
+node gpu-scenes.mjs load       # เว็บส่งชุด 30 รูปต่อเนื่อง 10 วินาที แล้วอัด /telemetry 20 วินาที → gpu-load.gif
 ```
 
 **หน้า `/telemetry` นับเฉพาะคำขอที่เว็บส่งเอง** (DESIGN 6.5) สคริปต์จึงป้อนงานผ่านเว็บเอง และ exit 1 ถ้าตัวนับของกลุ่มใดไม่เพิ่ม
@@ -231,10 +233,10 @@ ffmpeg -framerate 1 -i frames/train_%04d.jpg -vf scale=1280:-2 -c:v libx264 -crf
 ffmpeg -framerate 1 -i frames/eval_%04d.jpg  -vf scale=1280:-2 -c:v libx264 -crf 28 -preset slow -pix_fmt yuv420p eval.mp4
 ls -la *.mp4                                                        # ≤ 10 MB (เกิน → -crf 32 หรือ scale=960)
 echo teardown > ~/hw/PHASE
-bash ~/hw/app/ai/serve/cluster.sh stop-gpu 0; bash ~/hw/app/ai/serve/cluster.sh stop-gpu 1; nginx -s stop; pkill -f feed.py
+bash ~/hw/app/ai/serve/cluster.sh stop-gpu 0; bash ~/hw/app/ai/serve/cluster.sh stop-gpu 1; pkill nginx; pkill -f feed.py   # nginx -s stop ใช้ไม่ได้ (ไม่มี pid file)
 nvidia-smi                                                          # ไม่มี process ค้างบน GPU
 rm -f ~/hw/app/nginx/api_key.conf
-find ~/hw/results -size +50M -name '*.log' -exec gzip {} \;           # vllm-gpu*.log ใหญ่ได้
+find ~/hw/results -size +50M -name '*.log' -exec gzip {} \;           # ต้องมี -name '*.log' · ห้าม gzip adapter*.safetensors / adapter.tar.gz
 vastai show instance <id> --raw > ~/evidence/evidence/live/vast_instance_end.json   # ลบค่าลับก่อน
 kill $(cat ~/recorder.pid); tail -f ~/recorder.log                  # รอ "exit on signal ... final_push=ok"
 ```
@@ -266,3 +268,4 @@ kill $(cat ~/recorder.pid); tail -f ~/recorder.log                  # รอ "ex
 | R-8 ✅ | ภาพ timelapse อยู่นอกช่วง (K15) · ช่วง `train` ยาวเกินเพราะสั่งขั้นต่อไปช้า (K5) | เดิมเริ่ม capture ก่อน `echo train` และ PHASE ค้างเป็น train จนพิมพ์ `echo eval` | `capture.mjs --phase` อ่าน PHASE จาก feed `/api/state` ทุกรอบ: รอก่อนเริ่ม · หยุดเองเมื่อเปลี่ยน · `train.py ...; echo eval` บรรทัดเดียว |
 | R-9 ✅ | ภาพ timelapse รวมเกิน 30 MB | คุมแค่ 150 KB ต่อภาพ · ~330 ภาพ × 150 KB = 48 MB | ลด quality ทีละ 10 จนภาพละ ≤ 85 KB (≤ 28 MB) · เตือนเมื่อรวมเกิน 30 MB |
 | R-10 ✅ | อัด failover ซ้ำแล้ว `failover_timeline.json` เป็นของรอบหลัง แต่ `hw_checker` ใช้รอบแรก | K11 · summary ไม่ตรงกัน | รอบแรกเป็นเจ้าของ `failover_timeline.json` เสมอ · รอบซ้ำเขียน `.rerun-<t0>.json` |
+| R-11 ✅ | บทเรียนวันเช่า 2026-12-21 | setup ล้ม 3 จุด · tunnel หลุด · failover รอบแรกไม่ผ่าน | แก้ใน RUNBOOK แล้ว: `build-essential` · `brotli>=1.2` · `--batch-size 4 --grad-accum 4` (batch 8 OOM บน 24 GB) · tunnel วนต่อใหม่ · `make_fixtures.py` · `nohup ... < /dev/null` · NGINX GPU `max_fails=3 fail_timeout=10s` + `proxy_next_upstream_tries 2` (ทดสอบแบบจำลอง `ai/tests/test_nginx_failover.py`) |
