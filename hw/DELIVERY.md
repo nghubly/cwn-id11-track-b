@@ -15,7 +15,7 @@
 | ความแม่นยำของโมเดล (Qwen3-VL-2B + LoRA) | ✅ validation `acc_mean` **87.7** (Baseline 74.5 · **+13.2**) · ชุดลับตอบครบ 200 / 200 ทั้ง 2 โมเดล · error 0 | [results/train/COMPARE.md](results/train/COMPARE.md) |
 | Serving · ความจุ · Failover | ✅ ความจุ c1 **4** · c2 **128** · c3 **128** ผู้ใช้ · ❌ Failover ไม่ผ่าน (error ใน [40, 90) = 121,239 · สาเหตุและการแก้ใน ส่วน 4) | [results/serving/SERVING.md](results/serving/SERVING.md) |
 | เว็บต่อ GPU จริง (C1) | ✅ 10 / 10 · ตอบโดย GPU 0 (5) และ GPU 1 (5) · `request_id` พบใน `nginx_access.log` ครบ | [results/deploy/E2E.md](results/deploy/E2E.md) |
-| ค่าใช้จ่าย | ✅ instance `67116166` **$1.24** (หน้า Billing · ราคา $0.376/ชม. · 2026-12-21 11:17–14:29Z) · ตาราง billing CSV ใน cost.md | [results/cost.md](results/cost.md) |
+| ค่าใช้จ่าย | ✅ instance `67116166` **$1.268** (`vast_billing.csv` · GPU 0.976 + disk 0.181 + download 0.111 · 2026-12-21 11:17–14:29Z) | [results/cost.md](results/cost.md) |
 
 ## 2 · User Story → Requirement → Test Case → ผล
 
@@ -88,7 +88,7 @@
 
 **เว็บ (โหมดจำลอง): ส่งมอบได้** ตาม Exit Criteria ครบ 6 ข้อ
 
-**ทั้งระบบ: ส่งมอบได้ พร้อมข้อจำกัดที่รู้แล้ว** — คุณภาพผ่านเกณฑ์ชัดเจน (`acc_mean` 87.7 ≥ 62.0 · ดีกว่า Baseline +13.2 ≥ 3.0) · เว็บทำงานกับ GPU จริงครบ 10 / 10 ทั้ง 2 GPU · Continuous Batching เพิ่มความจุ 32 เท่า (4 → 128) · ข้อที่ยังไม่ผ่านคือ Failover รอบแรก ซึ่งรู้สาเหตุและแก้ค่า NGINX ใน repo แล้วแต่ยังไม่ได้วัดซ้ำบน GPU · ต้นทุน GPU ทั้งหมด $1.24
+**ทั้งระบบ: ส่งมอบได้ พร้อมข้อจำกัดที่รู้แล้ว** — คุณภาพผ่านเกณฑ์ชัดเจน (`acc_mean` 87.7 ≥ 62.0 · ดีกว่า Baseline +13.2 ≥ 3.0) · เว็บทำงานกับ GPU จริงครบ 10 / 10 ทั้ง 2 GPU · Continuous Batching เพิ่มความจุ 32 เท่า (4 → 128) · ข้อที่ยังไม่ผ่านคือ Failover รอบแรก ซึ่งรู้สาเหตุและแก้ค่า NGINX ใน repo แล้วแต่ยังไม่ได้วัดซ้ำบน GPU · ต้นทุนเครื่องเช่าทั้งหมด $1.268
 
 ## 6 · ตรวจก่อน push
 
